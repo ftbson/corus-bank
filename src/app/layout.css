@@ -157,7 +157,54 @@ body {
    RÈGLES RESPONSIVE STRICTES : MODE MOBILE & TÉLÉPHONE (max-width: 1150px)
    ========================================================================== */
 @media (max-width: 1150px) {
-  
+
+  /* LOAN APPLICATION LINK - TOP OF MOBILE MENU */
+  .mobile-loan-link {
+    display: block !important;
+    width: 100%;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--color-border-gray);
+    padding-bottom: 10px;
+  }
+
+  .mobile-loan-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-yellow) 0%, #05966e 100%);
+    color: #ffffff !important;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(6, 169, 125, 0.3);
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-loan-btn:hover {
+    background: linear-gradient(135deg, #05966e 0%, #047857 100%);
+    box-shadow: 0 6px 16px rgba(6, 169, 125, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .mobile-loan-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(6, 169, 125, 0.3);
+  }
+
+  .mobile-loan-btn i {
+    font-size: 20px;
+  }
+
+  .mobile-loan-btn span {
+    white-space: nowrap;
+  }
+
   .nav-container {
     flex-direction: column;
     padding: 0;

@@ -90,8 +90,16 @@ export default function Navbar() {
 
         {/* NAVIGATION MENU */}
         <div className={`nav-content ${isOpen ? "open" : ""}`}>
-          
+
           <ul className="nav-links">
+            {/* LOAN APPLICATION - Direct link for mobile */}
+            <li className="mobile-loan-link">
+              <Link href="/demande-pret" onClick={() => setIsOpen(false)} className="mobile-loan-btn">
+                <i className="fa-solid fa-money-bill-trend-up"></i>
+                <span>Loan Application</span>
+              </Link>
+            </li>
+
             {/* LINK 1 : ACCOUNTS */}
             <li className={`has-dropdown ${activeDropdown === "Compte" ? "active" : ""}`}>
               <a href="/dashboard" onClick={(e) => toggleDropdown("Compte", e)}>

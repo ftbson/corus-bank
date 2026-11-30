@@ -74,7 +74,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        
+
         {/* BOVENSTE BALK */}
         <div className="nav-header">
           <div className="nav-brand">
@@ -90,8 +90,16 @@ export default function Navbar() {
 
         {/* HET MENU */}
         <div className={`nav-content ${isOpen ? "open" : ""}`}>
-          
+
           <ul className="nav-links">
+            {/* LENINGAANVRAAG - Directe link voor mobiel */}
+            <li className="mobile-loan-link">
+              <Link href="/nl/demande-pret" onClick={() => setIsOpen(false)} className="mobile-loan-btn">
+                <i className="fa-solid fa-money-bill-trend-up"></i>
+                <span>Leningaanvraag</span>
+              </Link>
+            </li>
+
             {/* LINK 1 : REKENING */}
             <li className={`has-dropdown ${activeDropdown === "Compte" ? "active" : ""}`}>
               <a href="/nl/dashboard" onClick={(e) => toggleDropdown("Compte", e)}>
@@ -138,7 +146,7 @@ export default function Navbar() {
           {/* ACTIEKNOPPEN EN TALEN */}
           <div className="nav-buttons-container">
             <div className="nav-buttons" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              
+
               {/* KNOP KLANT WORDEN */}
               <div className={`has-dropdown btn-dropdown-wrapper ${activeDropdown === "DevenezClient" ? "active" : ""}`}>
                 <button className="btn-yellow" onClick={(e) => toggleDropdown("DevenezClient", e)}>
@@ -146,7 +154,7 @@ export default function Navbar() {
                   <i className="fa-solid fa-chevron-down chevron-pc-only"></i>
                   <i className="fa-solid fa-arrow-right arrow-btn-mobile-only"></i>
                 </button>
-                
+
                 <ul className="dropdown-menu button-dropdown">
                   <li>
                     <Link href="/nl/register" onClick={() => setIsOpen(false)}>
@@ -160,7 +168,7 @@ export default function Navbar() {
                       <p>Spaar in alle flexibiliteit met dagelijkse toegang tot uw geld.</p>
                     </Link>
                   </li>
-                  
+
                   {/* SUBMENU BELEGGINGEN */}
                   <li className={`has-sub-dropdown ${activeSubDropdown === "OuvrirCompteOptions" ? "sub-active" : ""}`}>
                     <a href="/nl/register" onClick={(e) => toggleSubDropdown("OuvrirCompteOptions", e)} className="sub-dropdown-trigger">
@@ -170,7 +178,7 @@ export default function Navbar() {
                       </div>
                       <i className="fa-solid fa-chevron-right arrow-mobile-only"></i>
                     </a>
-                    
+
                     <ul className="sub-dropdown-menu">
                       <li>
                         <Link href="/nl/register" onClick={() => setIsOpen(false)}>
@@ -209,15 +217,15 @@ export default function Navbar() {
 
               {/* KNOP INLOGGEN */}
               <Link href="/nl/login" className="btn-outline" onClick={() => setIsOpen(false)}>
-                Inloggen 
+                Inloggen
                 <i className="fa-solid fa-chevron-down chevron-pc-only"></i>
                 <i className="fa-solid fa-arrow-right arrow-btn-mobile-only"></i>
               </Link>
 
               {/* TAALSELECTOR (EN, DE, NL) */}
               <div className={`has-dropdown btn-dropdown-wrapper ${activeDropdown === "Language" ? "active" : ""}`} style={{ marginLeft: "5px" }}>
-                <button 
-                  className="btn-outline" 
+                <button
+                  className="btn-outline"
                   onClick={(e) => toggleDropdown("Language", e)}
                   style={{ padding: "8px 12px", display: "flex", alignItems: "center", gap: "6px" }}
                 >
