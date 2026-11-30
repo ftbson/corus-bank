@@ -21,7 +21,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="contact-grid">
+      <div className="contact-grid">  
         {/* INFO CARD */}
         <div className="b99-card-panel contact-info-card">
           <div className="panel-inner-padding">
