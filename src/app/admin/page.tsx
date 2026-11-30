@@ -291,25 +291,29 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
           className={`b99-admin-tab-btn ${activeTab === "loans" ? "active" : ""}`}
           onClick={() => setActiveTab("loans")}
         >
-          📂 Demandes de Prêts ({allLoans.length})
+          <i className="fa-solid fa-folder" style={{ marginRight: "8px" }}></i>
+          Demandes de Prêts ({allLoans.length})
         </button>
         <button
           className={`b99-admin-tab-btn ${activeTab === "balances" ? "active" : ""}`}
           onClick={() => setActiveTab("balances")}
         >
-          💳 Solde des Utilisateurs ({allUsers.length})
+          <i className="fa-solid fa-credit-card" style={{ marginRight: "8px" }}></i>
+          Solde des Utilisateurs ({allUsers.length})
         </button>
         <button
           className={`b99-admin-tab-btn ${activeTab === "transfers" ? "active" : ""}`}
           onClick={() => setActiveTab("transfers")}
         >
-          📲 Demandes de Virements ({allTransfers.length})
+          <i className="fa-solid fa-arrow-right-arrow-left" style={{ marginRight: "8px" }}></i>
+          Demandes de Virements ({allTransfers.length})
         </button>
         <button
           className={`b99-admin-tab-btn ${activeTab === "creditApplications" ? "active" : ""}`}
           onClick={() => setActiveTab("creditApplications")}
         >
-          📋 Demandes de Crédit ({allCreditApplications.length})
+          <i className="fa-solid fa-file-lines" style={{ marginRight: "8px" }}></i>
+          Demandes de Crédit ({allCreditApplications.length})
         </button>
       </div>
 
@@ -328,7 +332,7 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                         <div className="b99-admin-badge-row">
                           <span className="b99-admin-id-badge">ID: {loan.id}</span>
                           <strong className="b99-admin-loan-type">
-                            {loan.type === "Achat" ? "🏠 Achat Immobilier" : "🔄 Restructuration"}
+                            {loan.type === "Achat" ? (<> <i className="fa-solid fa-house" style={{ marginRight: "6px" }}></i> Achat Immobilier </>) : (<> <i className="fa-solid fa-arrows-rotate" style={{ marginRight: "6px" }}></i> Restructuration </>)}
                           </strong>
                         </div>
                         <div className="b99-admin-emails-container" style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -362,9 +366,9 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                             disabled={updatingLoanId === loan.id}
                             className={`b99-admin-status-select status-${loan.status.toLowerCase()}`}
                           >
-                            <option value="En cours">⚙️ En cours</option>
-                            <option value="Approuvé">✅ Approuvé</option>
-                            <option value="Refusé">❌ Refusé</option>
+                            <option value="En cours"><i className="fa-solid fa-gear" style={{ marginRight: "6px" }}></i>En cours</option>
+                            <option value="Approuvé"><i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Approuvé</option>
+                            <option value="Refusé"><i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Refusé</option>
                           </select>
                         </div>
                       </div>
@@ -403,19 +407,19 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                           onChange={(e) => setBalanceInputs({ ...balanceInputs, [u.email]: e.target.value })}
                           disabled={updatingEmail === u.email}
                         />
-                        <button 
+                        <button
                           onClick={() => handleUpdateBalance(u.email, "add")}
                           className="b99-admin-btn-action-balance add-btn"
                           disabled={updatingEmail === u.email}
                         >
-                          ➕ Ajouter
+                          <i className="fa-solid fa-plus" style={{ marginRight: "6px" }}></i>Ajouter
                         </button>
-                        <button 
+                        <button
                           onClick={() => handleUpdateBalance(u.email, "set")}
                           className="b99-admin-btn-action-balance set-btn"
                           disabled={updatingEmail === u.email}
                         >
-                          ✏️ Fixer
+                          <i className="fa-solid fa-pen" style={{ marginRight: "6px" }}></i>Fixer
                         </button>
                       </div>
                     </div>
@@ -456,9 +460,9 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                             disabled={updatingTransferId === t.id || t.status !== "En attente"}
                             className={`b99-admin-status-select status-${t.status.toLowerCase()}`}
                           >
-                            <option value="En attente">⏳ En attente</option>
-                            <option value="Approuvé">✅ Autoriser (Déduire solde)</option>
-                            <option value="Refusé">❌ Refuser</option>
+                            <option value="En attente"><i className="fa-solid fa-hourglass-half" style={{ marginRight: "6px" }}></i>En attente</option>
+                            <option value="Approuvé"><i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Autoriser (Déduire solde)</option>
+                            <option value="Refusé"><i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Refuser</option>
                           </select>
                         </div>
                       </div>
@@ -534,11 +538,11 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                             disabled={updatingApplicationId === app.id}
                             className={`b99-admin-status-select status-${app.status.toLowerCase()}`}
                           >
-                            <option value="Nouveau">🆕 Nouveau</option>
-                            <option value="En cours">⚙️ En cours</option>
-                            <option value="Contacté">📞 Contacté</option>
-                            <option value="Approuvé">✅ Approuvé</option>
-                            <option value="Refusé">❌ Refusé</option>
+                            <option value="Nouveau"><i className="fa-solid fa-file-circle-plus" style={{ marginRight: "6px" }}></i>Nouveau</option>
+                            <option value="En cours"><i className="fa-solid fa-gear" style={{ marginRight: "6px" }}></i>En cours</option>
+                            <option value="Contacté"><i className="fa-solid fa-phone" style={{ marginRight: "6px" }}></i>Contacté</option>
+                            <option value="Approuvé"><i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Approuvé</option>
+                            <option value="Refusé"><i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Refusé</option>
                           </select>
                         </div>
                       </div>

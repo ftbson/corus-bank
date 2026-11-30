@@ -255,7 +255,7 @@ export default function CreditApplicationForm() {
   if (submitSuccess) {
     return (
       <div className="credit-form-success">
-        <div className="success-icon">✅</div>
+        <div className="success-icon"><i className="fa-solid fa-circle-check"></i></div>
         <h2>Demande envoyée avec succès !</h2>
         <p>Votre demande de crédit a bien été reçue. Un de nos conseillers vous contactera par email sous 48 heures pour étudier votre dossier.</p>
         <p className="reference">Référence de votre demande : <strong>CR-{Date.now().toString().slice(-8)}</strong></p>
@@ -275,7 +275,7 @@ export default function CreditApplicationForm() {
         {steps.map((s, i) => (
           <div key={s.id} className={`step-item ${i + 1 < currentStep ? 'completed' : ''} ${i + 1 === currentStep ? 'active' : ''}`}>
             <div className="step-circle">
-              {i + 1 < currentStep ? '✓' : i + 1}
+              {i + 1 < currentStep ? <i className="fa-solid fa-check"></i> : i + 1}
             </div>
             <div className="step-label">
               <span className="step-title">{s.title}</span>

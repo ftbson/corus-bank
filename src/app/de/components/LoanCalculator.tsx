@@ -84,17 +84,17 @@ export default function LoanCalculator() {
           
           {/* TAB-AUSWAHL */}
           <div className="calc-tabs">
-            <button 
+            <button
               className={`calc-tab ${activeTab === "kauf" ? "active" : ""}`}
               onClick={() => setActiveTab("kauf")}
             >
-              <span className="tab-icon">🛍️</span> Kauf
+              <span className="tab-icon"><i className="fa-solid fa-bag-shopping"></i></span> Kauf
             </button>
-            <button 
+            <button
               className={`calc-tab ${activeTab === "umschuldung" ? "active" : ""}`}
               onClick={() => setActiveTab("umschuldung")}
             >
-              <span className="tab-icon">🔄</span> Umschuldung / Restrukturierung
+              <span className="tab-icon"><i className="fa-solid fa-arrows-rotate"></i></span> Umschuldung / Restrukturierung
             </button>
           </div>
 

@@ -112,12 +112,12 @@ export default function TransferPage() {
         ) : (
           <h1 className="balance-amount">€{balance.toFixed(2)}</h1>
         )}
-        <button 
-          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }} 
+        <button
+          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }}
           className="primary-action-yellow-btn"
           disabled={loadingBalance}
         >
-          📲 Make a transfer
+          <i className="fa-solid fa-arrow-right-arrow-left" style={{ marginRight: "8px" }}></i>Make a transfer
         </button>
 
         {/* TRANSFER HISTORY AREA */}
@@ -151,7 +151,7 @@ export default function TransferPage() {
                       </td>
                       <td style={{ padding: "12px 10px", textAlign: "right" }}>
                         <span className={`b99-admin-status-select status-${t.status.toLowerCase()}`} style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "12px", fontWeight: "500" }}>
-                          {t.status === "En attente" ? "⏳ Pending" : t.status === "Approuvé" ? "✅ Confirmed" : "❌ Declined"}
+                          {t.status === "En attente" ? (<> <i className="fa-solid fa-hourglass-half" style={{ marginRight: "6px" }}></i>Pending </>) : t.status === "Approuvé" ? (<> <i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Confirmed </>) : (<> <i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Declined </>)}
                         </span>
                       </td>
                     </tr>
@@ -171,7 +171,7 @@ export default function TransferPage() {
             {/* Display critical interbank error after loader */}
             {showCriticalError ? (
               <div className="b99-critical-error-view">
-                <div className="error-icon-circle">✕</div>
+                <div className="error-icon-circle"><i className="fa-solid fa-circle-xmark"></i></div>
                 <h3>Action Required: Transfer Declined</h3>
                 <p className="error-main-text">
                   Your account requires additional identity verification or an administrative update to initiate outgoing transfers.
@@ -206,7 +206,7 @@ export default function TransferPage() {
                   
                   {errorMessage && (
                     <div className="b99-error-alert-box">
-                      ⚠️ {errorMessage}
+                      <i className="fa-solid fa-triangle-exclamation" style={{ marginRight: "8px" }}></i>{errorMessage}
                     </div>
                   )}
 

@@ -121,7 +121,7 @@ export default function BankCardPage() {
           {!generating ? (
             <div style={{ maxWidth: "500px", margin: "0 auto" }}>
               <div style={{ fontSize: "50px", color: "#ffcc00", marginBottom: "20px" }}>
-                💳
+                <i className="fa-solid fa-credit-card"></i>
               </div>
               <h3 style={{ marginBottom: "10px" }}>U heeft nog geen debitcard</h3>
               <p style={{ color: "#666", fontSize: "14px", marginBottom: "30px", lineHeight: "1.5" }}>
@@ -225,11 +225,11 @@ export default function BankCardPage() {
                   <strong style={{ display: "block", fontSize: "15px" }}>Kaartstatus</strong>
                   <span style={{ fontSize: "13px", color: "#666" }}>Tijdelijk het gebruik van uw kaart blokkeren</span>
                 </div>
-                <button 
+                <button
                   onClick={() => setIsCardFrozen(!isCardFrozen)}
                   className={`b99-toggle-action-btn ${isCardFrozen ? "btn-danger" : "btn-success"}`}
                 >
-                  {isCardFrozen ? "❄️ Kaart blokkeren" : "🟢 Kaart actief"}
+                  {isCardFrozen ? (<> <i className="fa-solid fa-snowflake" style={{ marginRight: "6px" }}></i>Kaart blokkeren </>) : (<> <i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Kaart actief </>)}
                 </button>
               </div>
 

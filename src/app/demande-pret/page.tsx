@@ -17,19 +17,19 @@ export default function DemandePretPage() {
           </p>
           <div className="hero-features">
             <div className="feature">
-              <span className="feature-icon">🔒</span>
+              <span className="feature-icon"><i className="fa-solid fa-shield-halved"></i></span>
               <span>100% sécurisé</span>
             </div>
             <div className="feature">
-              <span className="feature-icon">⚡</span>
+              <span className="feature-icon"><i className="fa-solid fa-bolt"></i></span>
               <span>Réponse rapide</span>
             </div>
             <div className="feature">
-              <span className="feature-icon">📝</span>
+              <span className="feature-icon"><i className="fa-solid fa-file-contract"></i></span>
               <span>Sans engagement</span>
             </div>
             <div className="feature">
-              <span className="feature-icon">🎯</span>
+              <span className="feature-icon"><i className="fa-solid fa-percent"></i></span>
               <span>Taux compétitifs</span>
             </div>
           </div>
@@ -47,7 +47,7 @@ export default function DemandePretPage() {
       {/* Warning Banner */}
       <section className="warning-banner">
         <div className="warning-content">
-          <span className="warning-icon">⚠️</span>
+          <span className="warning-icon"><i className="fa-solid fa-triangle-exclamation"></i></span>
           <div className="warning-text">
             <strong>Avertissement légal :</strong> Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
             Le prêteur est tenu d'évaluer votre solvabilité avant d'accorder le crédit. Ce formulaire ne constitue pas une offre de crédit.
@@ -65,7 +65,7 @@ export default function DemandePretPage() {
       <section className="info-section">
         <div className="info-grid">
           <div className="info-card">
-            <div className="info-icon">📋</div>
+            <div className="info-icon"><i className="fa-solid fa-file-lines"></i></div>
             <h3>Pièces à préparer</h3>
             <ul>
               <li>Pièce d'identité en cours de validité</li>
@@ -76,7 +76,7 @@ export default function DemandePretPage() {
             </ul>
           </div>
           <div className="info-card">
-            <div className="info-icon">⏱️</div>
+            <div className="info-icon"><i className="fa-solid fa-clock"></i></div>
             <h3>Délais de traitement</h3>
             <ul>
               <li>Réception accusée : immédiate</li>
@@ -87,7 +87,7 @@ export default function DemandePretPage() {
             </ul>
           </div>
           <div className="info-card">
-            <div className="info-icon">🛡️</div>
+            <div className="info-icon"><i className="fa-solid fa-shield-heart"></i></div>
             <h3>Vos garanties</h3>
             <ul>
               <li>Données chiffrées (RGPD)</li>

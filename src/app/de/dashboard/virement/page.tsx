@@ -109,12 +109,12 @@ export default function TransferPage() {
         ) : (
           <h1 className="balance-amount">{balance.toFixed(2)} €</h1>
         )}
-        <button 
-          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }} 
+        <button
+          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }}
           className="primary-action-yellow-btn"
           disabled={loadingBalance}
         >
-          📲 Überweisung tätigen
+          <i className="fa-solid fa-arrow-right-arrow-left" style={{ marginRight: "8px" }}></i>Überweisung tätigen
         </button>
 
         {/* ÜBERWEISUNGSVERLAUF */}
@@ -148,7 +148,7 @@ export default function TransferPage() {
                       </td>
                       <td style={{ padding: "12px 10px", textAlign: "right" }}>
                         <span className={`b99-admin-status-select status-${t.status.toLowerCase()}`} style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "12px", fontWeight: "500" }}>
-                          {t.status === "En attente" || t.status === "In Bearbeitung" ? "⏳ In Bearbeitung" : t.status === "Approuvé" || t.status === "Bestätigt" ? "✅ Bestätigt" : "❌ Abgelehnt"}
+                          {t.status === "En attente" || t.status === "In Bearbeitung" ? (<> <i className="fa-solid fa-hourglass-half" style={{ marginRight: "6px" }}></i>In Bearbeitung </>) : t.status === "Approuvé" || t.status === "Bestätigt" ? (<> <i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Bestätigt </>) : (<> <i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Abgelehnt </>)}
                         </span>
                       </td>
                     </tr>
@@ -168,7 +168,7 @@ export default function TransferPage() {
             {/* Kritische Fehlermeldung */}
             {showCriticalError ? (
               <div className="b99-critical-error-view">
-                <div className="error-icon-circle">✕</div>
+                <div className="error-icon-circle"><i className="fa-solid fa-circle-xmark"></i></div>
                 <h3>Aktion erforderlich: Überweisung abgelehnt</h3>
                 <p className="error-main-text">
                   Ihr Konto erfordert eine zusätzliche Identitätsprüfung oder eine administrative Aktualisierung, um ausgehende Überweisungen durchzuführen.
@@ -203,7 +203,7 @@ export default function TransferPage() {
                   
                   {errorMessage && (
                     <div className="b99-error-alert-box">
-                      ⚠️ {errorMessage}
+                      <i className="fa-solid fa-triangle-exclamation" style={{ marginRight: "8px" }}></i>{errorMessage}
                     </div>
                   )}
 

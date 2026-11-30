@@ -130,7 +130,7 @@ export default function PWAInstallButton({
         aria-label="Installer l'application Corus Bank"
         title="Installer l'application"
       >
-        <span className="pwa-float-icon">📱</span>
+        <span className="pwa-float-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
         {showText && <span className="pwa-float-text">Installer l'app</span>}
         <span className="pwa-float-pulse" />
       </button>
@@ -147,7 +147,7 @@ export default function PWAInstallButton({
         onClick={handleInstall}
         aria-label="Installer l'application Corus Bank"
       >
-        <span className="pwa-hero-icon">📱</span>
+        <span className="pwa-hero-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
         <span>
           <span className="pwa-hero-text">Installer l'app</span>
           <span className="pwa-hero-subtext">Accès rapide depuis l'écran d'accueil</span>
@@ -166,9 +166,9 @@ export default function PWAInstallButton({
         onClick={handleInstall}
         aria-label="Installer l'application Corus Bank"
       >
-        <span className="pwa-inline-icon">📱</span>
+        <span className="pwa-inline-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
         <span className="pwa-inline-text">Installer l'application</span>
-        <span className="pwa-inline-arrow">→</span>
+        <span className="pwa-inline-arrow"><i className="fa-solid fa-arrow-right"></i></span>
       </button>
     );
   }
@@ -180,7 +180,7 @@ export default function PWAInstallButton({
     return (
       <div className="pwa-banner" ref={bannerRef} role="dialog" aria-label="Installer l'application">
         <div className="pwa-banner-content">
-          <div className="pwa-banner-icon">📱</div>
+          <div className="pwa-banner-icon"><i className="fa-solid fa-mobile-screen-button"></i></div>
           <div className="pwa-banner-text">
             <strong>Installez Corus Bank</strong>
             <p>Accédez à vos comptes et services bancaires plus rapidement depuis votre écran d'accueil</p>
@@ -195,7 +195,7 @@ export default function PWAInstallButton({
           </div>
         </div>
         <button className="pwa-banner-close" onClick={dismissBanner} aria-label="Fermer">
-          ✕
+          <i className="fa-solid fa-xmark"></i>
         </button>
       </div>
     );

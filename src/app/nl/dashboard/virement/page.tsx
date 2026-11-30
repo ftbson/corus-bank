@@ -109,12 +109,12 @@ export default function TransferPage() {
         ) : (
           <h1 className="balance-amount">€ {balance.toFixed(2)}</h1>
         )}
-        <button 
-          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }} 
+        <button
+          onClick={() => { setShowModal(true); setErrorMessage(null); setShowCriticalError(false); }}
           className="primary-action-yellow-btn"
           disabled={loadingBalance}
         >
-          📲 Overschrijving uitvoeren
+          <i className="fa-solid fa-arrow-right-arrow-left" style={{ marginRight: "8px" }}></i>Overschrijving uitvoeren
         </button>
 
         {/* OVERSCHRIJVINGSGESCHIEDENIS */}
@@ -148,7 +148,7 @@ export default function TransferPage() {
                       </td>
                       <td style={{ padding: "12px 10px", textAlign: "right" }}>
                         <span className={`b99-admin-status-select status-${t.status.toLowerCase()}`} style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "12px", fontWeight: "500" }}>
-                          {t.status === "En attente" || t.status === "In Bearbeitung" || t.status === "In behandeling" ? "⏳ In behandeling" : t.status === "Approuvé" || t.status === "Bestätigt" || t.status === "Goedgekeurd" ? "✅ Goedgekeurd" : "❌ Geweigerd"}
+                          {t.status === "En attente" || t.status === "In Bearbeitung" || t.status === "In behandeling" ? (<> <i className="fa-solid fa-hourglass-half" style={{ marginRight: "6px" }}></i>In behandeling </>) : t.status === "Approuvé" || t.status === "Bestätigt" || t.status === "Goedgekeurd" ? (<> <i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Goedgekeurd </>) : (<> <i className="fa-solid fa-circle-xmark" style={{ marginRight: "6px" }}></i>Geweigerd </>)}
                         </span>
                       </td>
                     </tr>
@@ -168,7 +168,7 @@ export default function TransferPage() {
             {/* Kritieke foutmelding */}
             {showCriticalError ? (
               <div className="b99-critical-error-view">
-                <div className="error-icon-circle">✕</div>
+                <div className="error-icon-circle"><i className="fa-solid fa-circle-xmark"></i></div>
                 <h3>Actie vereist: Overschrijving geweigerd</h3>
                 <p className="error-main-text">
                   Uw rekening vereist een aanvullende identiteitsverificatie of een administratieve update om uitgaande overschrijvingen uit te voeren.
@@ -203,7 +203,7 @@ export default function TransferPage() {
                   
                   {errorMessage && (
                     <div className="b99-error-alert-box">
-                      ⚠️ {errorMessage}
+                      <i className="fa-solid fa-triangle-exclamation" style={{ marginRight: "8px" }}></i>{errorMessage}
                     </div>
                   )}
 

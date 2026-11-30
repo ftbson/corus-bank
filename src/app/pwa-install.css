@@ -37,6 +37,13 @@
 .pwa-float-icon {
   font-size: 20px;
   animation: bounce 2s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwa-float-icon i {
+  font-size: 20px;
 }
 
 .pwa-float-text {
@@ -103,6 +110,13 @@
 
 .pwa-inline-icon {
   font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwa-inline-icon i {
+  font-size: 18px;
 }
 
 .pwa-inline-text {
@@ -157,6 +171,13 @@
   font-size: 36px;
   flex-shrink: 0;
   animation: float 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwa-banner-icon i {
+  font-size: 36px;
 }
 
 @keyframes float {
@@ -246,6 +267,10 @@
   transition: all 0.2s ease;
 }
 
+.pwa-banner-close i {
+  font-size: 14px;
+}
+
 .pwa-banner-close:hover {
   background: #f1f5f9;
   color: #475569;
@@ -331,6 +356,13 @@
 .pwa-hero-icon {
   font-size: 22px;
   animation: bounce 2s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwa-hero-icon i {
+  font-size: 22px;
 }
 
 .pwa-hero-text {

@@ -330,7 +330,7 @@ export default function FinancePage() {
                   </div>
                   <div>
                     <span className="badge-status text-muted" style={{ fontWeight: "bold", padding: "4px 8px", background: "#f5f5f5", borderRadius: "4px" }}>
-                      {loan.status === "En attente" || loan.status === "In Bearbeitung" ? "⏳ In behandeling" : loan.status === "Approuvé" || loan.status === "Genehmigt" ? "✅ Goedgekeurd" : loan.status}
+                      {loan.status === "En attente" || loan.status === "In Bearbeitung" ? (<> <i className="fa-solid fa-hourglass-half" style={{ marginRight: "6px" }}></i>In behandeling </>) : loan.status === "Approuvé" || loan.status === "Genehmigt" ? (<> <i className="fa-solid fa-circle-check" style={{ marginRight: "6px" }}></i>Goedgekeurd </>) : loan.status}
                     </span>
                   </div>
                 </div>

@@ -102,7 +102,7 @@ export default function Page() {
                 Accéder au simulateur ➔
               </a>
               <a style={{textDecoration: "none"}} href='/demande-pret' className="btn-yellow-pill pwa-hero-btn">
-                <span className="pwa-hero-icon">📱</span>
+                <span className="pwa-hero-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
                 <span>
                   <span className="pwa-hero-text">Demander un prêt</span>
                   <span className="pwa-hero-subtext">Installer l'app pour un accès rapide</span>

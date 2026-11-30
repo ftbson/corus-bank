@@ -186,9 +186,16 @@ export default function Navbar() {
                   </li>
 
                   <li>
-                    <Link href="/nl/register" onClick={() => setIsOpen(false)}>
+                    <Link href="/nl/demande-pret" onClick={() => setIsOpen(false)}>
                       <strong>CorusCredit Krediet</strong>
                       <p>Realiseer uw projecten met een consumentenkrediet op maat.</p>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/nl/demande-pret" onClick={() => setIsOpen(false)}>
+                      <i className="fa-solid fa-money-bill-trend-up" style={{ marginRight: "8px", color: "#06a97d" }}></i>
+                      <strong>Leningaanvraag</strong>
+                      <p>Vraag een persoonlijke lening online aan in 4 stappen. Snel, veilig, zonder verplichting.</p>
                     </Link>
                   </li>
                   <li>
@@ -221,27 +228,30 @@ export default function Navbar() {
 
                 <ul className="dropdown-menu" style={{ minWidth: "120px", right: 0, left: "auto" }}>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("EN")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "EN" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "EN" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇬🇧 English
+                      <i className="fa-solid fa-globe"></i>
+                      English
                     </button>
                   </li>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("DE")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "DE" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "DE" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇩🇪 Deutsch
+                      <i className="fa-solid fa-globe"></i>
+                      Deutsch
                     </button>
                   </li>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("NL")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "NL" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "NL" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇳🇱 Nederlands
+                      <i className="fa-solid fa-globe"></i>
+                      Nederlands
                     </button>
                   </li>
                 </ul>

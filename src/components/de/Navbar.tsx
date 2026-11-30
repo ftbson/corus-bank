@@ -185,9 +185,16 @@ export default function Navbar() {
                   </li>
 
                   <li>
-                    <Link href="/de/register" onClick={() => setIsOpen(false)}>
+                    <Link href="/de/demande-pret" onClick={() => setIsOpen(false)}>
                       <strong>CorusCredit Ratenkredit</strong>
                       <p>Verwirklichen Sie Ihre Projekte mit einem maßgeschneiderten Verbraucherkredit.</p>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/de/demande-pret" onClick={() => setIsOpen(false)}>
+                      <i className="fa-solid fa-money-bill-trend-up" style={{ marginRight: "8px", color: "#06a97d" }}></i>
+                      <strong>Kreditantrag</strong>
+                      <p>Beantragen Sie einen Privatkredit online in 4 Schritten. Schnell, sicher, ohne Verpflichtung.</p>
                     </Link>
                   </li>
                   <li>
@@ -220,27 +227,30 @@ export default function Navbar() {
 
                 <ul className="dropdown-menu" style={{ minWidth: "120px", right: 0, left: "auto" }}>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("EN")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "EN" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "EN" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇬🇧 English
+                      <i className="fa-solid fa-globe"></i>
+                      English
                     </button>
                   </li>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("DE")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "DE" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "DE" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇩🇪 Deutsch
+                      <i className="fa-solid fa-globe"></i>
+                      Deutsch
                     </button>
                   </li>
                   <li>
-                    <button 
+                    <button
                       onClick={() => handleLanguageChange("NL")}
-                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "NL" ? "bold" : "normal" }}
+                      style={{ background: "none", border: "none", width: "100%", textAlign: "left", padding: "8px 12px", cursor: "pointer", fontWeight: currentLang === "NL" ? "bold" : "normal", display: "flex", alignItems: "center", gap: "8px" }}
                     >
-                      🇳🇱 Nederlands
+                      <i className="fa-solid fa-globe"></i>
+                      Nederlands
                     </button>
                   </li>
                 </ul>
