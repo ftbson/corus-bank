@@ -2,16 +2,66 @@
 
 import React, { useState, useEffect, useRef } from "react";
 
+type Locale = "en" | "de" | "nl";
+
 interface PWAInstallButtonProps {
   variant?: "floating" | "inline" | "banner" | "hero";
   className?: string;
   showText?: boolean;
+  locale?: Locale;
 }
+
+const translations: Record<Locale, {
+  installApp: string;
+  installApplication: string;
+  quickAccess: string;
+  installCorusBank: string;
+  accessAccountsFaster: string;
+  install: string;
+  later: string;
+  close: string;
+  iosInstructions: string;
+}> = {
+  en: {
+    installApp: "Install app",
+    installApplication: "Install application",
+    quickAccess: "Quick access from home screen",
+    installCorusBank: "Install Corus Bank",
+    accessAccountsFaster: "Access your accounts and banking services faster from your home screen",
+    install: "Install",
+    later: "Later",
+    close: "Close",
+    iosInstructions: "To install the app on iOS:\n1. Tap the Share button (square with arrow up)\n2. Scroll down\n3. Select 'Add to Home Screen'\n4. Tap 'Add'"
+  },
+  de: {
+    installApp: "App installieren",
+    installApplication: "Anwendung installieren",
+    quickAccess: "Schneller Zugriff vom Startbildschirm",
+    installCorusBank: "Corus Bank installieren",
+    accessAccountsFaster: "Greifen Sie schneller von Ihrem Startbildschirm auf Ihre Konten und Bankservices zu",
+    install: "Installieren",
+    later: "Später",
+    close: "Schließen",
+    iosInstructions: "So installieren Sie die App auf iOS:\n1. Tippen Sie auf die Teilen-Schaltfläche (Quadrat mit Pfeil nach oben)\n2. Scrollen Sie nach unten\n3. Wählen Sie 'Zum Home-Bildschirm hinzufügen'\n4. Tippen Sie auf 'Hinzufügen'"
+  },
+  nl: {
+    installApp: "App installeren",
+    installApplication: "Applicatie installeren",
+    quickAccess: "Snelle toegang vanaf startscherm",
+    installCorusBank: "Corus Bank installeren",
+    accessAccountsFaster: "Toegang tot uw rekeningen en bankdiensten sneller vanaf uw startscherm",
+    install: "Installeren",
+    later: "Later",
+    close: "Sluiten",
+    iosInstructions: "Om de app op iOS te installeren:\n1. Tik op de Delen-knop (vierkant met pijl omhoog)\n2. Scroll naar beneden\n3. Selecteer 'Toevoegen aan startscherm'\n4. Tik op 'Toevoegen'"
+  }
+};
 
 export default function PWAInstallButton({
   variant = "floating",
   className = "",
   showText = true,
+  locale = "en"
 }: PWAInstallButtonProps) {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstallable, setIsInstallable] = useState(false);
@@ -19,6 +69,8 @@ export default function PWAInstallButton({
   const [showPrompt, setShowPrompt] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
+
+  const t = translations[locale];
 
   useEffect(() => {
     // Check if running on iOS
@@ -86,13 +138,7 @@ export default function PWAInstallButton({
       // For browsers without beforeinstallprompt (Firefox, Safari)
       if (isIOS) {
         // Show iOS-specific instructions
-        alert(
-          "Pour installer l'application sur iOS :\n" +
-          "1. Appuyez sur le bouton Partager (carré avec flèche vers le haut)\n" +
-          "2. Faites défiler vers le bas\n" +
-          "3. Sélectionnez 'Sur l'écran d'accueil'\n" +
-          "4. Appuyez sur 'Ajouter'"
-        );
+        alert(t.iosInstructions);
       }
       return;
     }
@@ -127,11 +173,11 @@ export default function PWAInstallButton({
       <button
         className={`pwa-float-btn ${className}`}
         onClick={handleInstall}
-        aria-label="Installer l'application Corus Bank"
-        title="Installer l'application"
+        aria-label={t.installCorusBank}
+        title={t.installApp}
       >
         <span className="pwa-float-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
-        {showText && <span className="pwa-float-text">Installer l'app</span>}
+        {showText && <span className="pwa-float-text">{t.installApp}</span>}
         <span className="pwa-float-pulse" />
       </button>
     );
@@ -145,12 +191,12 @@ export default function PWAInstallButton({
       <button
         className={`pwa-hero-btn ${className}`}
         onClick={handleInstall}
-        aria-label="Installer l'application Corus Bank"
+        aria-label={t.installCorusBank}
       >
         <span className="pwa-hero-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
         <span>
-          <span className="pwa-hero-text">Installer l'app</span>
-          <span className="pwa-hero-subtext">Accès rapide depuis l'écran d'accueil</span>
+          <span className="pwa-hero-text">{t.installApp}</span>
+          <span className="pwa-hero-subtext">{t.quickAccess}</span>
         </span>
       </button>
     );
@@ -164,10 +210,10 @@ export default function PWAInstallButton({
       <button
         className={`pwa-inline-btn ${className}`}
         onClick={handleInstall}
-        aria-label="Installer l'application Corus Bank"
+        aria-label={t.installCorusBank}
       >
         <span className="pwa-inline-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
-        <span className="pwa-inline-text">Installer l'application</span>
+        <span className="pwa-inline-text">{t.installApplication}</span>
         <span className="pwa-inline-arrow"><i className="fa-solid fa-arrow-right"></i></span>
       </button>
     );
@@ -178,23 +224,23 @@ export default function PWAInstallButton({
     if (!isInstallable || !showPrompt) return null;
 
     return (
-      <div className="pwa-banner" ref={bannerRef} role="dialog" aria-label="Installer l'application">
+      <div className="pwa-banner" ref={bannerRef} role="dialog" aria-label={t.installCorusBank}>
         <div className="pwa-banner-content">
           <div className="pwa-banner-icon"><i className="fa-solid fa-mobile-screen-button"></i></div>
           <div className="pwa-banner-text">
-            <strong>Installez Corus Bank</strong>
-            <p>Accédez à vos comptes et services bancaires plus rapidement depuis votre écran d'accueil</p>
+            <strong>{t.installCorusBank}</strong>
+            <p>{t.accessAccountsFaster}</p>
           </div>
           <div className="pwa-banner-actions">
             <button className="pwa-banner-btn-primary" onClick={handleInstall}>
-              Installer
+              {t.install}
             </button>
             <button className="pwa-banner-btn-secondary" onClick={dismissBanner}>
-              Plus tard
+              {t.later}
             </button>
           </div>
         </div>
-        <button className="pwa-banner-close" onClick={dismissBanner} aria-label="Fermer">
+        <button className="pwa-banner-close" onClick={dismissBanner} aria-label={t.close}>
           <i className="fa-solid fa-xmark"></i>
         </button>
       </div>

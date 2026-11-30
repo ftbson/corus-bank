@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import PWAInstallButton from '@/components/PWAInstallButton';
+import { usePathname } from "next/navigation";
 import '@/app/pwa-install.css';
 
 interface Slide {
@@ -49,6 +50,16 @@ const slides: Slide[] = [
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
+  const pathname = usePathname();
+
+  // Determine locale from URL
+  const getLocale = () => {
+    if (pathname.startsWith("/de")) return "de" as const;
+    if (pathname.startsWith("/nl")) return "nl" as const;
+    return "en" as const;
+  };
+
+  const locale = getLocale();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -77,7 +88,7 @@ export default function Hero() {
                   <Link href={slide.buttonLink} className="hero-btn">
                     {slide.buttonText} <i className="fa-solid fa-arrow-right"></i>
                   </Link>
-                  <PWAInstallButton variant="hero" showText={true} />
+                  <PWAInstallButton variant="hero" showText={true} locale={locale} />
                 </div>
               </div>
 

@@ -4,33 +4,33 @@ import React from 'react';
 import CreditApplicationForm from '@/components/CreditApplicationForm';
 import '@/app/credit-form.css';
 
-export default function DemandePretPage() {
+export default function LoanApplicationPage() {
   return (
     <div className="demande-pret-page">
       {/* Hero Section */}
       <section className="credit-form-hero">
         <div className="hero-content">
-          <div className="hero-badge">Demande de crédit en ligne</div>
-          <h1>Demandez votre crédit à la consommation</h1>
+          <div className="hero-badge">Online Credit Application</div>
+          <h1>Apply for your consumer loan</h1>
           <p className="hero-subtitle">
-            Remplissez notre formulaire sécurisé en 4 étapes. Sans engagement, sans création de compte, réponse sous 48h.
+            Complete our secure form in 4 steps. No commitment, no account creation, response within 48h.
           </p>
           <div className="hero-features">
             <div className="feature">
               <span className="feature-icon"><i className="fa-solid fa-shield-halved"></i></span>
-              <span>100% sécurisé</span>
+              <span>100% secure</span>
             </div>
             <div className="feature">
               <span className="feature-icon"><i className="fa-solid fa-bolt"></i></span>
-              <span>Réponse rapide</span>
+              <span>Fast response</span>
             </div>
             <div className="feature">
               <span className="feature-icon"><i className="fa-solid fa-file-contract"></i></span>
-              <span>Sans engagement</span>
+              <span>No commitment</span>
             </div>
             <div className="feature">
               <span className="feature-icon"><i className="fa-solid fa-percent"></i></span>
-              <span>Taux compétitifs</span>
+              <span>Competitive rates</span>
             </div>
           </div>
         </div>
@@ -49,9 +49,9 @@ export default function DemandePretPage() {
         <div className="warning-content">
           <span className="warning-icon"><i className="fa-solid fa-triangle-exclamation"></i></span>
           <div className="warning-text">
-            <strong>Avertissement légal :</strong> Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
-            Le prêteur est tenu d'évaluer votre solvabilité avant d'accorder le crédit. Ce formulaire ne constitue pas une offre de crédit.
-            Conforme à la Directive (UE) 2023/2225 relative aux contrats de crédit aux consommateurs et au Règlement (UE) 2016/679 (RGPD).
+            <strong>Legal warning:</strong> A loan commits you and must be repaid. Check your repayment capacity before committing.
+            The lender must assess your solvency before granting the loan. This form does not constitute a loan offer.
+            Compliant with Directive (EU) 2023/2225 on consumer credit agreements and Regulation (EU) 2016/679 (GDPR).
           </div>
         </div>
       </section>
@@ -66,35 +66,35 @@ export default function DemandePretPage() {
         <div className="info-grid">
           <div className="info-card">
             <div className="info-icon"><i className="fa-solid fa-file-lines"></i></div>
-            <h3>Pièces à préparer</h3>
+            <h3>Documents to prepare</h3>
             <ul>
-              <li>Pièce d'identité en cours de validité</li>
-              <li>Justificatif de domicile de moins de 3 mois</li>
-              <li>3 derniers bulletins de salaire</li>
-              <li>Dernier avis d'imposition</li>
-              <li>Relevés bancaires 3 mois</li>
+              <li>Valid identity document</li>
+              <li>Proof of address less than 3 months old</li>
+              <li>Last 3 pay slips</li>
+              <li>Latest tax notice</li>
+              <li>Bank statements for 3 months</li>
             </ul>
           </div>
           <div className="info-card">
             <div className="info-icon"><i className="fa-solid fa-clock"></i></div>
-            <h3>Délais de traitement</h3>
+            <h3>Processing times</h3>
             <ul>
-              <li>Réception accusée : immédiate</li>
-              <li>Étude du dossier : 24-48h</li>
-              <li>Contact conseiller : sous 48h</li>
-              <li>Décision finale : 5-10 jours</li>
-              <li>Déblocage fonds : sous 48h après accord</li>
+              <li>Acknowledgement of receipt: immediate</li>
+              <li>File review: 24-48h</li>
+              <li>Advisor contact: within 48h</li>
+              <li>Final decision: 5-10 days</li>
+              <li>Funds release: within 48h after approval</li>
             </ul>
           </div>
           <div className="info-card">
             <div className="info-icon"><i className="fa-solid fa-shield-heart"></i></div>
-            <h3>Vos garanties</h3>
+            <h3>Your guarantees</h3>
             <ul>
-              <li>Données chiffrées (RGPD)</li>
-              <li>Droit de rétractation 14 jours</li>
-              <li>Aucuns frais de dossier</li>
-              <li>Taux fixe garanti</li>
-              <li>Remboursement anticipé gratuit</li>
+              <li>Encrypted data (GDPR)</li>
+              <li>14-day withdrawal right</li>
+              <li>No application fees</li>
+              <li>Guaranteed fixed rate</li>
+              <li>Free early repayment</li>
             </ul>
           </div>
         </div>
@@ -102,9 +102,9 @@ export default function DemandePretPage() {
 
       {/* CTA Section */}
       <section className="cta-section">
-        <h2>Besoin d'aide pour votre demande ?</h2>
-        <p>Nos conseillers sont à votre disposition pour vous accompagner</p>
-        <a href="/contact" className="btn-primary">Nous contacter</a>
+        <h2>Need help with your application?</h2>
+        <p>Our advisors are available to assist you</p>
+        <a href="/contact" className="btn-primary">Contact us</a>
       </section>
     </div>
   );

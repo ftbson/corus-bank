@@ -3,9 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import PWAInstallButton from '@/components/PWAInstallButton';
+import { usePathname } from "next/navigation";
 import '@/app/pwa-install.css';
 
 export default function ContactPage() {
+  const pathname = usePathname();
+  const locale = "nl" as const;
+
   return (
     <div className="b99-view-wrapper legal-page-container">
       {/* BANNER */}
@@ -88,7 +92,7 @@ export default function ContactPage() {
               </button>
             </form>
             <div style={{marginTop: "24px", textAlign: "center"}}>
-              <PWAInstallButton variant="inline" showText={true} />
+              <PWAInstallButton variant="inline" showText={true} locale={locale} />
             </div>
           </div>
         </div>

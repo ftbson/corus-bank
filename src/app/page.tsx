@@ -3,11 +3,21 @@
 import React, { useRef, useState } from 'react';
 import Hero from '@/components/Hero';
 import PWAInstallButton from '@/components/PWAInstallButton';
+import { usePathname } from "next/navigation";
 import '@/app/pwa-install.css';
 
 export default function Page() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const pathname = usePathname();
+
+  const getLocale = () => {
+    if (pathname.startsWith("/de")) return "de" as const;
+    if (pathname.startsWith("/nl")) return "nl" as const;
+    return "en" as const;
+  };
+
+  const locale = getLocale();
 
   const handleScroll = () => {
     if (scrollContainerRef.current) {
@@ -24,18 +34,18 @@ export default function Page() {
       {/* SECTION: 3 GOOD REASONS */}
       <section className="reasons-section">
         <div className="reasons-container">
-          
+
           <h2 className="reasons-main-title">
             3 good reasons to choose CorusBank
           </h2>
 
           {/* Desktop Grid / Mobile Horizontal Slider */}
-          <div 
-            className="reasons-grid" 
+          <div
+            className="reasons-grid"
             ref={scrollContainerRef}
             onScroll={handleScroll}
           >
-            
+
             {/* CARD 1 */}
             <div className="reason-card">
               <div className="reason-image-box">
@@ -74,8 +84,8 @@ export default function Page() {
           {/* Mobile Dots Indicators */}
           <div className="reasons-mobile-dots">
             {[0, 1, 2].map((index) => (
-              <span 
-                key={index} 
+              <span
+                key={index}
                 className={`reasons-dot ${index === activeIndex ? 'active' : ''}`}
               />
             ))}
@@ -133,7 +143,7 @@ export default function Page() {
       {/* SECTION: NEWS */}
       <section className="news-section">
         <div className="news-container">
-          
+
           <div className="news-header">
             <div className="news-accent-line"></div>
             <h2 className="news-title">What's new?</h2>
@@ -161,7 +171,7 @@ export default function Page() {
                 <h3>The CorusApp</h3>
                 <p>Manage all your accounts at a glance with our secure mobile app solution.</p>
                 <a style={{textDecoration: "none"}} href='#' className="btn-yellow-news">Learn more</a>
-              </div> 
+              </div>
             </div>
 
             {/* CARD 3 */}
@@ -199,7 +209,7 @@ export default function Page() {
               </p>
             </div>
             <div style={{marginTop: "24px"}}>
-              <PWAInstallButton variant="inline" showText={true} />
+              <PWAInstallButton variant="inline" showText={true} locale={locale} />
             </div>
           </div>
 
@@ -207,7 +217,7 @@ export default function Page() {
       </section>
 
       {/* Floating PWA Install Button */}
-      <PWAInstallButton variant="floating" showText={true} />
+      <PWAInstallButton variant="floating" showText={true} locale={locale} />
 
     </div>
   );
