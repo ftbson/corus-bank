@@ -5,7 +5,7 @@ import CreditApplicationForm from '@/components/CreditApplicationForm';
 import '@/app/credit-form.css';
 
 export default function LeningaanvraagPage() {
-  return (
+  return ( 
     <div className="demande-pret-page">
       {/* Hero Section */}
       <section className="credit-form-hero">
