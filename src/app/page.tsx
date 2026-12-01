@@ -111,7 +111,7 @@ export default function Page() {
               <a style={{textDecoration: "none"}} href='/calcul-pret' className="btn-yellow-pill">
                 Accéder au simulateur ➔
               </a>
-              <a style={{textDecoration: "none"}} href='/demande-pret' className="btn-yellow-pill pwa-hero-btn">
+              <a style={{textDecoration: "none"}} href='/en/demande-pret' className="btn-yellow-pill pwa-hero-btn">
                 <span className="pwa-hero-icon"><i className="fa-solid fa-mobile-screen-button"></i></span>
                 <span>
                   <span className="pwa-hero-text">Demander un prêt</span>

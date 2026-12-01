@@ -1,5 +1,5 @@
 // Service Worker for Corus Bank PWA
-const CACHE_NAME = 'corus-bank-v1';
+const CACHE_NAME = 'corus-bank-v2';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',

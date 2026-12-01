@@ -94,7 +94,7 @@ export default function Navbar() {
           <ul className="nav-links">
             {/* LOAN APPLICATION - Direct link for mobile */}
             <li className="mobile-loan-link">
-              <Link href="/demande-pret" onClick={() => setIsOpen(false)} className="mobile-loan-btn">
+              <Link href="/en/demande-pret" onClick={() => setIsOpen(false)} className="mobile-loan-btn">
                 <i className="fa-solid fa-money-bill-trend-up"></i>
                 <span>Loan Application</span>
               </Link>
@@ -194,13 +194,13 @@ export default function Navbar() {
                   </li>
 
                   <li>
-                    <Link href="/demande-pret" onClick={() => setIsOpen(false)}>
+                    <Link href="/en/demande-pret" onClick={() => setIsOpen(false)}>
                       <strong>CorusCredit Personal Loan</strong>
                       <p>Bring your projects to life with a tailored consumer loan.</p>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/demande-pret" onClick={() => setIsOpen(false)}>
+                    <Link href="/en/demande-pret" onClick={() => setIsOpen(false)}>
                       <i className="fa-solid fa-money-bill-trend-up" style={{ marginRight: "8px", color: "#06a97d" }}></i>
                       <strong>Loan Application</strong>
                       <p>Apply for a personal loan online in 4 steps. Fast, secure, no commitment.</p>
