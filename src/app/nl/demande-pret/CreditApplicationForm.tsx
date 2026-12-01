@@ -250,19 +250,30 @@ export default function CreditApplicationForm() {
       const response = await fetch("/api/credit-application", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          dependentsCount: Number(formData.dependentsCount),
+          householdComposition: Number(formData.householdComposition),
+          rentOrMortgage: formData.rentOrMortgage === "" ? null : Number(formData.rentOrMortgage),
+          requestedAmount: Number(formData.requestedAmount),
+          desiredDuration: Number(formData.desiredDuration),
+          maxMonthlyPayment: formData.maxMonthlyPayment === "" ? null : Number(formData.maxMonthlyPayment),
+          assetCashPrice: formData.assetCashPrice === "" ? null : Number(formData.assetCashPrice),
+        }),
       });
 
-      if (response.ok) {
-        setApplicationReference(`CR-${Date.now().toString().slice(-8)}`);
-        setSubmitSuccess(true);
-        setIsSubmitting(false);
-      } else {
-        setSubmitError("Aanvraag verzenden is niet gelukt. Probeer het opnieuw.");
-        setIsSubmitting(false);
+      const data = await response.json();
+      if (!response.ok) {
+        setSubmitError(typeof data.error === "string" ? data.error : "Aanvraag verzenden is niet gelukt. Probeer het opnieuw.");
+        return;
       }
+
+      if (typeof data.applicationId !== "string") throw new Error("Aanvraagreferentie ontbreekt");
+      setApplicationReference(`CR-${data.applicationId}`);
+      setSubmitSuccess(true);
     } catch {
       setSubmitError("Verbindingsfout. Probeer het opnieuw.");
+    } finally {
       setIsSubmitting(false);
     }
   };

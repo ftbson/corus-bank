@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { creditApplications } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { normalizeCreditApplicationNumbers } from "./numeric-fields";
 
 // Fonction de validation de l'authentification Basic Admin
 function validateAdminAuth(request: Request): boolean {
@@ -11,7 +12,11 @@ function validateAdminAuth(request: Request): boolean {
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Corps de requête invalide" }, { status: 400 });
+    }
 
     // Validation des champs obligatoires
     const requiredFields = [
@@ -36,28 +41,32 @@ export async function POST(request: Request) {
 
     // Validation email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
+    if (typeof body.email !== "string" || !emailRegex.test(body.email)) {
       return NextResponse.json(
         { error: "Format d'email invalide" },
         { status: 400 }
       );
     }
 
-    // Validation montant
-    if (typeof body.requestedAmount !== 'number' || body.requestedAmount <= 0) {
+    if (!Array.isArray(body.householdIncomes)) {
       return NextResponse.json(
-        { error: "Montant demandé invalide" },
+        { error: "Les revenus du ménage sont invalides" },
         { status: 400 }
       );
     }
 
-    // Validation durée
-    if (typeof body.desiredDuration !== 'number' || body.desiredDuration <= 0 || body.desiredDuration > 360) {
+    if (typeof body.linkedToAsset !== "boolean") {
       return NextResponse.json(
-        { error: "Durée invalide (1-360 mois)" },
+        { error: "La déclaration relative au bien est invalide" },
         { status: 400 }
       );
     }
+
+    const numericResult = normalizeCreditApplicationNumbers(body);
+    if (!numericResult.success) {
+      return NextResponse.json({ error: numericResult.error }, { status: 400 });
+    }
+    const numericFields = numericResult.fields;
 
     const now = new Date().toISOString();
 
@@ -74,8 +83,8 @@ export async function POST(request: Request) {
       idDocumentExpiry: body.idDocumentExpiry,
       taxIdNumber: body.taxIdNumber || null,
       familyStatus: body.familyStatus,
-      dependentsCount: body.dependentsCount,
-      householdComposition: body.householdComposition,
+      dependentsCount: numericFields.dependentsCount,
+      householdComposition: numericFields.householdComposition,
 
       // Coordonnées
       address: body.address,
@@ -87,17 +96,17 @@ export async function POST(request: Request) {
       email: body.email,
       housingStatus: body.housingStatus,
       housingSince: body.housingSince,
-      rentOrMortgage: body.rentOrMortgage || null,
+      rentOrMortgage: numericFields.rentOrMortgage,
 
       // Objet du crédit
       creditType: body.creditType,
       creditPurpose: body.creditPurpose,
-      requestedAmount: body.requestedAmount,
-      desiredDuration: body.desiredDuration,
-      maxMonthlyPayment: body.maxMonthlyPayment || null,
+      requestedAmount: numericFields.requestedAmount,
+      desiredDuration: numericFields.desiredDuration,
+      maxMonthlyPayment: numericFields.maxMonthlyPayment,
       linkedToAsset: body.linkedToAsset,
       assetDescription: body.assetDescription || null,
-      assetCashPrice: body.assetCashPrice || null,
+      assetCashPrice: numericFields.assetCashPrice,
 
       // Situation pro
       professionalStatus: body.professionalStatus,
@@ -118,7 +127,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Votre demande de crédit a été envoyée avec succès. Un conseiller vous contactera sous 48h.",
-      applicationId: result.lastInsertRowid
+      applicationId: String(result.lastInsertRowid)
     });
 
   } catch (error) {
