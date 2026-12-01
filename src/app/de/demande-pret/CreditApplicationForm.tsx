@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface FormData {
-  // Étape 1: Identité
+  // Étape 1 : Identité
   lastName: string;
   birthName: string;
   firstName: string;
@@ -58,134 +58,150 @@ interface IncomeData {
 }
 
 const INCOME_TYPES = [
-  "Salaire / Traitement net",
-  "Revenus d'activité indépendante",
-  "Pensions / Retraites",
-  "Allocations (chômage, handicap, etc.)",
-  "Allocations familiales / Prestations",
-  "Revenus locatifs / fonciers",
-  "Pensions alimentaires reçues",
-  "Autres revenus"
+  "Nettogehalt / Nettolohn",
+  "Einkommen aus selbstständiger Tätigkeit",
+  "Renten / Pensionen",
+  "Leistungen (Arbeitslosigkeit, Behinderung usw.)",
+  "Kindergeld / Sozialleistungen",
+  "Miet- / Einkünfte aus Immobilien",
+  "Erhaltener Unterhalt",
+  "Sonstige Einkünfte"
 ];
 
 const FAMILY_STATUS_OPTIONS = [
-  "Célibataire",
-  "Marié(e) / Partenaire Pacsé(e)",
-  "Divorcé(e) / Séparé(e)",
-  "Veuf(ve)"
+  "Ledig",
+  "Verheiratet / eingetragene Lebenspartnerschaft",
+  "Geschieden / getrennt lebend",
+  "Verwitwet"
 ];
 
 const HOUSING_STATUS_OPTIONS = [
-  "Propriétaire",
-  "Locataire",
-  "Hébergé(e) à titre gratuit",
-  "Autre"
+  "Eigentümer/in",
+  "Mieter/in",
+  "Kostenlos untergebracht",
+  "Sonstiges"
 ];
 
 const CREDIT_TYPE_OPTIONS = [
-  "Prêt personnel (non affecté)",
-  "Crédit affecté (auto, travaux…)",
-  "Regroupement de crédits",
-  "Autre"
+  "Privatdarlehen (ohne Zweckbindung)",
+  "Zweckgebundener Kredit (Auto, Renovierung …)",
+  "Kreditumschuldung",
+  "Sonstiges"
 ];
 
 const PROFESSIONAL_STATUS_OPTIONS = [
-  "Salarié CDI",
-  "Salarié CDD",
-  "Intérimaire",
-  "Fonctionnaire",
-  "Indépendant / Profession libérale",
-  "Retraité",
-  "Chômeur",
-  "Étudiant",
-  "Sans activité",
-  "Autre"
+  "Unbefristet angestellt",
+  "Befristet angestellt",
+  "Zeitarbeiter/in",
+  "Beamter/Beamtin",
+  "Selbstständig / Freiberufler/in",
+  "Im Ruhestand",
+  "Arbeitslos",
+  "Student/in",
+  "Derzeit nicht berufstätig",
+  "Sonstiges"
 ];
 
 const ID_DOCUMENT_TYPES = [
-  "Carte d'identité nationale",
-  "Passeport",
-  "Titre de séjour",
-  "Autre"
+  "Personalausweis",
+  "Reisepass",
+  "Aufenthaltstitel",
+  "Sonstiges"
 ];
 
 const COUNTRIES = [
-  "France", "Belgique", "Suisse", "Luxembourg", "Allemagne", "Espagne", "Italie", "Autre"
+  "Frankreich",
+  "Belgien",
+  "Schweiz",
+  "Luxemburg",
+  "Deutschland",
+  "Spanien",
+  "Italien",
+  "Sonstiges"
 ];
 
 const NATIONALITIES = [
-  "Française", "Belge", "Suisse", "Luxembourgeoise", "Allemande", "Espagnole", "Italienne", "Autre"
+  "Französisch",
+  "Belgisch",
+  "Schweizerisch",
+  "Luxemburgisch",
+  "Deutsch",
+  "Spanisch",
+  "Italienisch",
+  "Sonstige"
 ];
 
 const initialFormData: FormData = {
   lastName: "", birthName: "", firstName: "", birthDate: "", birthPlace: "",
-  nationality: "Française", idDocumentType: "Carte d'identité nationale", idDocumentNumber: "", idDocumentExpiry: "",
-  taxIdNumber: "", familyStatus: "Célibataire", dependentsCount: "0", householdComposition: "1",
-  address: "", postalCode: "", city: "", country: "France", mobilePhone: "", landlinePhone: "", email: "",
-  housingStatus: "Locataire", housingSince: "", rentOrMortgage: "",
-  creditType: "Prêt personnel (non affecté)", creditPurpose: "", requestedAmount: "", desiredDuration: "", maxMonthlyPayment: "",
+  nationality: "Französisch", idDocumentType: "Personalausweis", idDocumentNumber: "", idDocumentExpiry: "",
+  taxIdNumber: "", familyStatus: "Ledig", dependentsCount: "0", householdComposition: "1",
+  address: "", postalCode: "", city: "", country: "Frankreich", mobilePhone: "", landlinePhone: "", email: "",
+  housingStatus: "Mieter/in", housingSince: "", rentOrMortgage: "",
+  creditType: "Privatdarlehen (ohne Zweckbindung)", creditPurpose: "", requestedAmount: "", desiredDuration: "", maxMonthlyPayment: "",
   linkedToAsset: false, assetDescription: "", assetCashPrice: "",
-  professionalStatus: "Salarié CDI", profession: "", employer: "", employmentStartDate: "", contractType: "", contractEndDate: "",
+  professionalStatus: "Unbefristet angestellt", profession: "", employer: "", employmentStartDate: "", contractType: "", contractEndDate: "",
   householdIncomes: INCOME_TYPES.map(t => ({ type: t, applicant: "", coApplicant: "" }))
 };
 
 const steps = [
-  { id: 1, title: "Identité du demandeur", subtitle: "Informations personnelles et pièce d'identité" },
-  { id: 2, title: "Coordonnées & Domicile", subtitle: "Adresse, contact et situation de logement" },
-  { id: 3, title: "Objet du crédit", subtitle: "Type, montant, durée et caractéristiques" },
-  { id: 4, title: "Situation professionnelle", subtitle: "Emploi, revenus et charges du ménage" },
+  { id: 1, title: "Identität des Antragstellers", subtitle: "Persönliche Angaben und Ausweisdokument" },
+  { id: 2, title: "Kontaktdaten \u0026 Wohnsitz", subtitle: "Adresse, Kontakt und Wohnsituation" },
+  { id: 3, title: "Kreditvorhaben", subtitle: "Art, Betrag, Laufzeit und Einzelheiten" },
+  { id: 4, title: "Berufliche Situation", subtitle: "Beruf, Einkommen und Haushaltsausgaben" }
 ];
 
 export default function CreditApplicationForm() {
+  const homePath = "/de";
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [applicationReference, setApplicationReference] = useState("");
   const [submitError, setSubmitError] = useState("");
 
   const validateStep = (step: number): boolean => {
     const newErrors: Record<string, string> = {};
 
     if (step === 1) {
-      if (!formData.lastName.trim()) newErrors.lastName = "Nom de famille requis";
-      if (!formData.firstName.trim()) newErrors.firstName = "Prénom(s) requis";
-      if (!formData.birthDate) newErrors.birthDate = "Date de naissance requise";
-      if (!formData.birthPlace.trim()) newErrors.birthPlace = "Lieu de naissance requis";
-      if (!formData.nationality.trim()) newErrors.nationality = "Nationalité requise";
-      if (!formData.idDocumentType.trim()) newErrors.idDocumentType = "Type de pièce requis";
-      if (!formData.idDocumentNumber.trim()) newErrors.idDocumentNumber = "Numéro de pièce requis";
-      if (!formData.idDocumentExpiry) newErrors.idDocumentExpiry = "Date d'expiration requise";
-      if (!formData.familyStatus) newErrors.familyStatus = "Situation familiale requise";
-      if (formData.dependentsCount === "" || isNaN(Number(formData.dependentsCount))) newErrors.dependentsCount = "Nombre de personnes à charge requis";
-      if (formData.householdComposition === "" || isNaN(Number(formData.householdComposition))) newErrors.householdComposition = "Composition du ménage requise";
+      if (!formData.lastName.trim()) newErrors.lastName = "Nachname ist erforderlich";
+      if (!formData.firstName.trim()) newErrors.firstName = "Vorname ist erforderlich";
+      if (!formData.birthDate) newErrors.birthDate = "Geburtsdatum ist erforderlich";
+      if (!formData.birthPlace.trim()) newErrors.birthPlace = "Geburtsort ist erforderlich";
+      if (!formData.nationality.trim()) newErrors.nationality = "Staatsangehörigkeit ist erforderlich";
+      if (!formData.idDocumentType.trim()) newErrors.idDocumentType = "Ausweisart ist erforderlich";
+      if (!formData.idDocumentNumber.trim()) newErrors.idDocumentNumber = "Ausweisnummer ist erforderlich";
+      if (!formData.idDocumentExpiry) newErrors.idDocumentExpiry = "Ablaufdatum ist erforderlich";
+      if (!formData.familyStatus) newErrors.familyStatus = "Familienstand ist erforderlich";
+      if (formData.dependentsCount === "" || isNaN(Number(formData.dependentsCount))) newErrors.dependentsCount = "Anzahl der unterhaltsberechtigten Personen ist erforderlich";
+      if (formData.householdComposition === "" || isNaN(Number(formData.householdComposition))) newErrors.householdComposition = "Haushaltsgröße ist erforderlich";
     }
 
     if (step === 2) {
-      if (!formData.address.trim()) newErrors.address = "Adresse complète requise";
-      if (!formData.postalCode.trim()) newErrors.postalCode = "Code postal requis";
-      if (!formData.city.trim()) newErrors.city = "Ville requise";
-      if (!formData.country.trim()) newErrors.country = "Pays requis";
-      if (!formData.mobilePhone.trim()) newErrors.mobilePhone = "Téléphone mobile requis";
-      if (!formData.email.trim()) newErrors.email = "Email requis";
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Format email invalide";
-      if (!formData.housingStatus) newErrors.housingStatus = "Statut de logement requis";
-      if (!formData.housingSince) newErrors.housingSince = "Date d'emménagement requise";
+      if (!formData.address.trim()) newErrors.address = "Vollständige Adresse ist erforderlich";
+      if (!formData.postalCode.trim()) newErrors.postalCode = "Postleitzahl ist erforderlich";
+      if (!formData.city.trim()) newErrors.city = "Ort ist erforderlich";
+      if (!formData.country.trim()) newErrors.country = "Land ist erforderlich";
+      if (!formData.mobilePhone.trim()) newErrors.mobilePhone = "Mobiltelefonnummer ist erforderlich";
+      if (!formData.email.trim()) newErrors.email = "E-Mail-Adresse ist erforderlich";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Bitte geben Sie eine gültige E-Mail-Adresse ein";
+      if (!formData.housingStatus) newErrors.housingStatus = "Wohnstatus ist erforderlich";
+      if (!formData.housingSince) newErrors.housingSince = "Einzugsdatum ist erforderlich";
     }
 
     if (step === 3) {
-      if (!formData.creditType) newErrors.creditType = "Type de crédit requis";
-      if (!formData.creditPurpose.trim()) newErrors.creditPurpose = "But précis du crédit requis";
-      if (!formData.requestedAmount || Number(formData.requestedAmount) <= 0) newErrors.requestedAmount = "Montant valide requis";
-      if (!formData.desiredDuration || Number(formData.desiredDuration) <= 0) newErrors.desiredDuration = "Durée valide requise";
+      if (!formData.creditType) newErrors.creditType = "Kreditart ist erforderlich";
+      if (!formData.creditPurpose.trim()) newErrors.creditPurpose = "Bitte geben Sie den Verwendungszweck des Kredits an";
+      if (!formData.requestedAmount || Number(formData.requestedAmount) <= 0) newErrors.requestedAmount = "Bitte geben Sie einen gültigen Betrag ein";
+      if (!formData.desiredDuration || Number(formData.desiredDuration) <= 0) newErrors.desiredDuration = "Bitte geben Sie eine gültige Laufzeit ein";
     }
 
     if (step === 4) {
-      if (!formData.professionalStatus) newErrors.professionalStatus = "Statut professionnel requis";
-      if (!formData.profession.trim()) newErrors.profession = "Profession requise";
+      if (!formData.professionalStatus) newErrors.professionalStatus = "Berufsstatus ist erforderlich";
+      if (!formData.profession.trim()) newErrors.profession = "Beruf ist erforderlich";
       const hasIncome = formData.householdIncomes.some(i => Number(i.applicant) > 0 || Number(i.coApplicant) > 0);
-      if (!hasIncome) newErrors.householdIncomes = "Au moins un revenu doit être renseigné";
+      if (!hasIncome) newErrors.householdIncomes = "Bitte geben Sie mindestens eine Einkommensquelle an";
     }
 
     setErrors(newErrors);
@@ -237,17 +253,16 @@ export default function CreditApplicationForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
       if (response.ok) {
+        setApplicationReference(`CR-${Date.now().toString().slice(-8)}`);
         setSubmitSuccess(true);
         setIsSubmitting(false);
       } else {
-        setSubmitError(data.error || "Erreur lors de l'envoi");
+        setSubmitError("Antrag konnte nicht gesendet werden. Bitte versuchen Sie es erneut.");
         setIsSubmitting(false);
       }
     } catch {
-      setSubmitError("Erreur de connexion. Veuillez réessayer.");
+      setSubmitError("Verbindungsfehler. Bitte versuchen Sie es erneut.");
       setIsSubmitting(false);
     }
   };
@@ -256,17 +271,15 @@ export default function CreditApplicationForm() {
     return (
       <div className="credit-form-success">
         <div className="success-icon"><i className="fa-solid fa-circle-check"></i></div>
-        <h2>Demande envoyée avec succès !</h2>
-        <p>Votre demande de crédit a bien été reçue. Un de nos conseillers vous contactera par email sous 48 heures pour étudier votre dossier.</p>
-        <p className="reference">Référence de votre demande : <strong>CR-{Date.now().toString().slice(-8)}</strong></p>
-        <button className="btn-primary" onClick={() => router.push("/")}>
-          Retour à l'accueil
+        <h2>Ihr Antrag wurde erfolgreich übermittelt!</h2>
+        <p>Wir haben Ihren Kreditantrag erhalten. Einer unserer Berater wird Sie innerhalb von 48 Stunden per E-Mail kontaktieren, um Ihren Antrag zu prüfen.</p>
+        <p className="reference">Referenz Ihres Antrags: <strong>{applicationReference}</strong></p>
+        <button className="btn-primary" onClick={() => router.push(homePath)}>
+          Zurück zur Startseite
         </button>
       </div>
     );
   }
-
-  const step = steps[currentStep - 1];
 
   return (
     <div className="credit-form-container">
@@ -286,7 +299,7 @@ export default function CreditApplicationForm() {
         ))}
       </div>
 
-      <form className="credit-form" onSubmit={e => { e.preventDefault(); handleSubmit(); }}>
+      <form lang="de" className="credit-form" onSubmit={e => { e.preventDefault(); handleSubmit(); }}>
         {/* Step Content */}
         <div className="form-step animate-fade">
           {currentStep === 1 && <Step1Identity formData={formData} errors={errors} onChange={handleChange} />}
@@ -299,17 +312,17 @@ export default function CreditApplicationForm() {
         <div className="form-actions">
           {currentStep > 1 && (
             <button type="button" className="btn-secondary" onClick={prevStep}>
-              ← Étape précédente
+              ← Vorheriger Schritt
             </button>
           )}
           {currentStep < 4 && (
             <button type="button" className="btn-primary" onClick={nextStep}>
-              Étape suivante →
+              Nächster Schritt →
             </button>
           )}
           {currentStep === 4 && (
             <button type="submit" className="btn-primary btn-submit" disabled={isSubmitting}>
-              {isSubmitting ? "Envoi en cours..." : "Envoyer ma demande"}
+              {isSubmitting ? "Wird gesendet..." : "Antrag absenden"}
             </button>
           )}
         </div>
@@ -318,9 +331,9 @@ export default function CreditApplicationForm() {
 
         {/* Legal Notice */}
         <div className="legal-notice">
-          <p><strong>Avertissement :</strong> Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
-          <p>Le prêteur est tenu d'évaluer votre solvabilité avant d'accorder le crédit. Ce formulaire ne constitue pas une offre de crédit.</p>
-          <p>Conforme à la Directive (UE) 2023/2225 et au Règlement (UE) 2016/679 (RGPD).</p>
+          <p><strong>Wichtiger Hinweis:</strong> Ein Kredit verpflichtet zur Rückzahlung. Prüfen Sie vorab, ob Sie die Raten tragen können.</p>
+          <p>Der Kreditgeber muss Ihre Kreditwürdigkeit vor der Kreditvergabe prüfen. Dieses Formular stellt kein Kreditangebot dar.</p>
+          <p>Im Einklang mit der Richtlinie (EU) 2023/2225 und der Verordnung (EU) 2016/679 (DSGVO).</p>
         </div>
       </form>
     </div>
@@ -332,61 +345,61 @@ export default function CreditApplicationForm() {
 function Step1Identity({ formData, errors, onChange }: { formData: FormData; errors: Record<string, string>; onChange: (field: string, value: string | boolean) => void }) {
   return (
     <div>
-      <h3>1. IDENTITÉ DU DEMANDEUR (Emprunteur principal)</h3>
+      <h3>1. IDENTITÄT DES ANTRAGSTELLERS (Hauptkreditnehmer)</h3>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Nom de famille <span className="required">*</span></label>
-          <input type="text" value={formData.lastName} onChange={e => onChange('lastName', e.target.value)} placeholder="Dupont" />
+          <label>Nachname <span className="required">*</span></label>
+          <input type="text" value={formData.lastName} onChange={e => onChange('lastName', e.target.value)} placeholder="Müller" />
           {errors.lastName && <span className="error">{errors.lastName}</span>}
         </div>
         <div className="form-group">
-          <label>Nom de naissance (si différent)</label>
-          <input type="text" value={formData.birthName} onChange={e => onChange('birthName', e.target.value)} placeholder="Martin" />
+          <label>Geburtsname (falls abweichend)</label>
+          <input type="text" value={formData.birthName} onChange={e => onChange('birthName', e.target.value)} placeholder="Schneider" />
         </div>
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Prénom(s) <span className="required">*</span></label>
-          <input type="text" value={formData.firstName} onChange={e => onChange('firstName', e.target.value)} placeholder="Jean Marie" />
+          <label>Vorname(n) <span className="required">*</span></label>
+          <input type="text" value={formData.firstName} onChange={e => onChange('firstName', e.target.value)} placeholder="Anna Maria" />
           {errors.firstName && <span className="error">{errors.firstName}</span>}
         </div>
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Date de naissance <span className="required">*</span></label>
+          <label>Geburtsdatum <span className="required">*</span></label>
           <input type="date" value={formData.birthDate} onChange={e => onChange('birthDate', e.target.value)} max={new Date().toISOString().split('T')[0]} />
           {errors.birthDate && <span className="error">{errors.birthDate}</span>}
         </div>
         <div className="form-group">
-          <label>Lieu de naissance <span className="required">*</span></label>
-          <input type="text" value={formData.birthPlace} onChange={e => onChange('birthPlace', e.target.value)} placeholder="Paris, France" />
+          <label>Geburtsort <span className="required">*</span></label>
+          <input type="text" value={formData.birthPlace} onChange={e => onChange('birthPlace', e.target.value)} placeholder="Berlin, Deutschland" />
           {errors.birthPlace && <span className="error">{errors.birthPlace}</span>}
         </div>
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Nationalité <span className="required">*</span></label>
+          <label>Staatsangehörigkeit <span className="required">*</span></label>
           <select value={formData.nationality} onChange={e => onChange('nationality', e.target.value)}>
             {NATIONALITIES.map(n => <option key={n} value={n}>{n}</option>)}
           </select>
         </div>
       </div>
 
-      <div className="form-divider">Pièce d'identité</div>
+      <div className="form-divider">Ausweisdokument</div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Type de pièce <span className="required">*</span></label>
+          <label>Ausweisart <span className="required">*</span></label>
           <select value={formData.idDocumentType} onChange={e => onChange('idDocumentType', e.target.value)}>
             {ID_DOCUMENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
         <div className="form-group">
-          <label>Numéro <span className="required">*</span></label>
+          <label>Nummer <span className="required">*</span></label>
           <input type="text" value={formData.idDocumentNumber} onChange={e => onChange('idDocumentNumber', e.target.value)} placeholder="12AB34567" />
           {errors.idDocumentNumber && <span className="error">{errors.idDocumentNumber}</span>}
         </div>
@@ -394,32 +407,32 @@ function Step1Identity({ formData, errors, onChange }: { formData: FormData; err
 
       <div className="form-row">
         <div className="form-group">
-          <label>Date d'expiration <span className="required">*</span></label>
+          <label>Ablaufdatum <span className="required">*</span></label>
           <input type="date" value={formData.idDocumentExpiry} onChange={e => onChange('idDocumentExpiry', e.target.value)} min={new Date().toISOString().split('T')[0]} />
           {errors.idDocumentExpiry && <span className="error">{errors.idDocumentExpiry}</span>}
         </div>
         <div className="form-group">
-          <label>N° d'identification fiscale (NIF/NIR)</label>
-          <input type="text" value={formData.taxIdNumber} onChange={e => onChange('taxIdNumber', e.target.value)} placeholder="Selon pays" />
+          <label>Steueridentifikationsnummer</label>
+          <input type="text" value={formData.taxIdNumber} onChange={e => onChange('taxIdNumber', e.target.value)} placeholder="Je nach Land" />
         </div>
       </div>
 
-      <div className="form-divider">Situation familiale</div>
+      <div className="form-divider">Familienstand</div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Situation familiale <span className="required">*</span></label>
+          <label>Familienstand <span className="required">*</span></label>
           <select value={formData.familyStatus} onChange={e => onChange('familyStatus', e.target.value)}>
             {FAMILY_STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <div className="form-group">
-          <label>Personnes à charge <span className="required">*</span></label>
+          <label>Unterhaltsberechtigte Personen <span className="required">*</span></label>
           <input type="number" min="0" value={formData.dependentsCount} onChange={e => onChange('dependentsCount', e.target.value)} />
           {errors.dependentsCount && <span className="error">{errors.dependentsCount}</span>}
         </div>
         <div className="form-group">
-          <label>Composition du ménage <span className="required">*</span></label>
+          <label>Haushaltsgröße <span className="required">*</span></label>
           <input type="number" min="1" value={formData.householdComposition} onChange={e => onChange('householdComposition', e.target.value)} />
           {errors.householdComposition && <span className="error">{errors.householdComposition}</span>}
         </div>
@@ -431,27 +444,27 @@ function Step1Identity({ formData, errors, onChange }: { formData: FormData; err
 function Step2Address({ formData, errors, onChange }: { formData: FormData; errors: Record<string, string>; onChange: (field: string, value: string | boolean) => void }) {
   return (
     <div>
-      <h3>2. COORDONNÉES ET DOMICILE</h3>
+      <h3>2. KONTAKTDATEN UND WOHNSITZ</h3>
 
       <div className="form-group full-width">
-        <label>Adresse complète <span className="required">*</span></label>
-        <input type="text" value={formData.address} onChange={e => onChange('address', e.target.value)} placeholder="Rue, numéro, complément" />
+        <label>Vollständige Adresse <span className="required">*</span></label>
+        <input type="text" value={formData.address} onChange={e => onChange('address', e.target.value)} placeholder="Straße, Hausnummer, Adresszusatz" />
         {errors.address && <span className="error">{errors.address}</span>}
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Code postal <span className="required">*</span></label>
-          <input type="text" value={formData.postalCode} onChange={e => onChange('postalCode', e.target.value)} placeholder="75001" />
+          <label>Postleitzahl <span className="required">*</span></label>
+          <input type="text" value={formData.postalCode} onChange={e => onChange('postalCode', e.target.value)} placeholder="10115" />
           {errors.postalCode && <span className="error">{errors.postalCode}</span>}
         </div>
         <div className="form-group">
-          <label>Ville <span className="required">*</span></label>
-          <input type="text" value={formData.city} onChange={e => onChange('city', e.target.value)} placeholder="Paris" />
+          <label>Ort <span className="required">*</span></label>
+          <input type="text" value={formData.city} onChange={e => onChange('city', e.target.value)} placeholder="Berlin" />
           {errors.city && <span className="error">{errors.city}</span>}
         </div>
         <div className="form-group">
-          <label>Pays <span className="required">*</span></label>
+          <label>Land <span className="required">*</span></label>
           <select value={formData.country} onChange={e => onChange('country', e.target.value)}>
             {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -460,40 +473,40 @@ function Step2Address({ formData, errors, onChange }: { formData: FormData; erro
 
       <div className="form-row">
         <div className="form-group">
-          <label>Téléphone mobile <span className="required">*</span></label>
-          <input type="tel" value={formData.mobilePhone} onChange={e => onChange('mobilePhone', e.target.value)} placeholder="+33 6 00 00 00 00" />
+          <label>Mobiltelefon <span className="required">*</span></label>
+          <input type="tel" value={formData.mobilePhone} onChange={e => onChange('mobilePhone', e.target.value)} placeholder="+49 1512 3456789" />
           {errors.mobilePhone && <span className="error">{errors.mobilePhone}</span>}
         </div>
         <div className="form-group">
-          <label>Téléphone fixe</label>
-          <input type="tel" value={formData.landlinePhone} onChange={e => onChange('landlinePhone', e.target.value)} placeholder="+33 1 00 00 00 00" />
+          <label>Festnetztelefon</label>
+          <input type="tel" value={formData.landlinePhone} onChange={e => onChange('landlinePhone', e.target.value)} placeholder="+49 30 12345678" />
         </div>
       </div>
 
       <div className="form-group full-width">
-        <label>Adresse e-mail <span className="required">*</span></label>
-        <input type="email" value={formData.email} onChange={e => onChange('email', e.target.value)} placeholder="jean.dupont@email.com" />
+        <label>E-Mail-Adresse <span className="required">*</span></label>
+        <input type="email" value={formData.email} onChange={e => onChange('email', e.target.value)} placeholder="name@beispiel.de" />
         {errors.email && <span className="error">{errors.email}</span>}
       </div>
 
-      <div className="form-divider">Situation de logement</div>
+      <div className="form-divider">Wohnsituation</div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Statut de logement <span className="required">*</span></label>
+          <label>Wohnstatus <span className="required">*</span></label>
           <select value={formData.housingStatus} onChange={e => onChange('housingStatus', e.target.value)}>
             {HOUSING_STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <div className="form-group">
-          <label>Depuis (MM/AAAA) <span className="required">*</span></label>
+          <label>Seit (MM/JJJJ) <span className="required">*</span></label>
           <input type="text" value={formData.housingSince} onChange={e => onChange('housingSince', e.target.value)} placeholder="01/2020" pattern="(0[1-9]|1[0-2])/\d{4}" />
           {errors.housingSince && <span className="error">{errors.housingSince}</span>}
         </div>
       </div>
 
       <div className="form-group">
-        <label>Loyer / mensualité crédit immobilier (€/mois)</label>
+        <label>Miete / monatliche Immobilienkreditrate (€/Monat)</label>
         <input type="number" min="0" step="0.01" value={formData.rentOrMortgage} onChange={e => onChange('rentOrMortgage', e.target.value)} placeholder="850" />
       </div>
     </div>
@@ -503,55 +516,55 @@ function Step2Address({ formData, errors, onChange }: { formData: FormData; erro
 function Step3Credit({ formData, errors, onChange }: { formData: FormData; errors: Record<string, string>; onChange: (field: string, value: string | boolean) => void }) {
   return (
     <div>
-      <h3>3. OBJET ET CARACTÉRISTIQUES DE LA DEMANDE DE CRÉDIT</h3>
+      <h3>3. KREDITZWECK UND ANTRAGSDETAILS</h3>
 
       <div className="form-group">
-        <label>Type de crédit souhaité <span className="required">*</span></label>
+        <label>Gewünschte Kreditart <span className="required">*</span></label>
         <select value={formData.creditType} onChange={e => onChange('creditType', e.target.value)}>
           {CREDIT_TYPE_OPTIONS.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
       </div>
 
       <div className="form-group full-width">
-        <label>But précis du crédit <span className="required">*</span></label>
-        <textarea value={formData.creditPurpose} onChange={e => onChange('creditPurpose', e.target.value)} rows={3} placeholder="ex: achat véhicule, travaux, trésorerie, mariage…" />
+        <label>Genauer Verwendungszweck <span className="required">*</span></label>
+        <textarea value={formData.creditPurpose} onChange={e => onChange('creditPurpose', e.target.value)} rows={3} placeholder="z. B. Autokauf, Renovierung, laufende Ausgaben, Hochzeit …" />
         {errors.creditPurpose && <span className="error">{errors.creditPurpose}</span>}
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Montant total du crédit demandé <span className="required">*</span> (€)</label>
+          <label>Beantragter Gesamtkreditbetrag <span className="required">*</span> (€)</label>
           <input type="number" min="100" step="100" value={formData.requestedAmount} onChange={e => onChange('requestedAmount', e.target.value)} placeholder="15000" />
           {errors.requestedAmount && <span className="error">{errors.requestedAmount}</span>}
         </div>
         <div className="form-group">
-          <label>Durée souhaitée <span className="required">*</span> (mois)</label>
+          <label>Gewünschte Laufzeit <span className="required">*</span> (Monate)</label>
           <input type="number" min="6" max="360" value={formData.desiredDuration} onChange={e => onChange('desiredDuration', e.target.value)} placeholder="60" />
           {errors.desiredDuration && <span className="error">{errors.desiredDuration}</span>}
         </div>
         <div className="form-group">
-          <label>Mensualité maximale souhaitée (€)</label>
+          <label>Gewünschte maximale Monatsrate (€)</label>
           <input type="number" min="0" step="10" value={formData.maxMonthlyPayment} onChange={e => onChange('maxMonthlyPayment', e.target.value)} placeholder="300" />
         </div>
       </div>
 
-      <div className="form-divider">Lien avec un bien ou service</div>
+      <div className="form-divider">Verbindung mit einer Ware oder Dienstleistung</div>
 
       <div className="form-group checkbox-group">
         <label className="checkbox-label">
           <input type="checkbox" checked={formData.linkedToAsset} onChange={e => onChange('linkedToAsset', e.target.checked)} />
-          <span>Le crédit est-il lié à un bien ou service précis ?</span>
+          <span>Ist der Kredit an eine bestimmte Ware oder Dienstleistung gebunden?</span>
         </label>
       </div>
 
       {formData.linkedToAsset && (
         <div className="form-row">
           <div className="form-group full-width">
-            <label>Description du bien/service et prix au comptant (€)</label>
-            <textarea value={formData.assetDescription} onChange={e => onChange('assetDescription', e.target.value)} rows={2} placeholder="ex: Véhicule neuf Peugeot 3008 - 32 500 €" />
+            <label>Beschreibung der Ware/Dienstleistung und Barzahlungspreis (€)</label>
+            <textarea value={formData.assetDescription} onChange={e => onChange('assetDescription', e.target.value)} rows={2} placeholder="z. B. Neuwagen Volkswagen Golf – 32.500 €" />
           </div>
           <div className="form-group">
-            <label>Prix au comptant (€)</label>
+            <label>Barzahlungspreis (€)</label>
             <input type="number" min="0" step="100" value={formData.assetCashPrice} onChange={e => onChange('assetCashPrice', e.target.value)} placeholder="32500" />
           </div>
         </div>
@@ -563,10 +576,10 @@ function Step3Credit({ formData, errors, onChange }: { formData: FormData; error
 function Step4Professional({ formData, errors, onChange, handleIncomeChange }: { formData: FormData; errors: Record<string, string>; onChange: (field: string, value: string | boolean) => void; handleIncomeChange: (index: number, field: 'applicant' | 'coApplicant', value: string) => void }) {
   return (
     <div>
-      <h3>4. SITUATION PROFESSIONNELLE ET REVENUS</h3>
+      <h3>4. BERUFLICHE SITUATION UND EINKOMMEN</h3>
 
       <div className="form-group">
-        <label>Statut professionnel actuel <span className="required">*</span></label>
+        <label>Aktueller Berufsstatus <span className="required">*</span></label>
         <select value={formData.professionalStatus} onChange={e => onChange('professionalStatus', e.target.value)}>
           {PROFESSIONAL_STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
@@ -574,41 +587,41 @@ function Step4Professional({ formData, errors, onChange, handleIncomeChange }: {
 
       <div className="form-row">
         <div className="form-group">
-          <label>Profession / Métier <span className="required">*</span></label>
-          <input type="text" value={formData.profession} onChange={e => onChange('profession', e.target.value)} placeholder="Ingénieur informatique" />
+          <label>Beruf / Tätigkeit <span className="required">*</span></label>
+          <input type="text" value={formData.profession} onChange={e => onChange('profession', e.target.value)} placeholder="Softwareentwickler/in" />
           {errors.profession && <span className="error">{errors.profession}</span>}
         </div>
         <div className="form-group">
-          <label>Employeur / Structure</label>
-          <input type="text" value={formData.employer} onChange={e => onChange('employer', e.target.value)} placeholder="Société ABC" />
+          <label>Arbeitgeber / Organisation</label>
+          <input type="text" value={formData.employer} onChange={e => onChange('employer', e.target.value)} placeholder="ABC GmbH" />
         </div>
       </div>
 
       <div className="form-row">
         <div className="form-group">
-          <label>Date d'entrée en fonction (MM/AAAA)</label>
+          <label>Beschäftigungsbeginn (MM/JJJJ)</label>
           <input type="text" value={formData.employmentStartDate} onChange={e => onChange('employmentStartDate', e.target.value)} placeholder="03/2018" pattern="(0[1-9]|1[0-2])/\d{4}" />
         </div>
         <div className="form-group">
-          <label>Type de contrat</label>
-          <input type="text" value={formData.contractType} onChange={e => onChange('contractType', e.target.value)} placeholder="CDI" />
+          <label>Vertragsart</label>
+          <input type="text" value={formData.contractType} onChange={e => onChange('contractType', e.target.value)} placeholder="Unbefristeter Vertrag" />
         </div>
         <div className="form-group">
-          <label>Fin de contrat (si CDD) (MM/AAAA)</label>
+          <label>Vertragsende (bei Befristung) (MM/JJJJ)</label>
           <input type="text" value={formData.contractEndDate} onChange={e => onChange('contractEndDate', e.target.value)} placeholder="12/2024" pattern="(0[1-9]|1[0-2])/\d{4}" />
         </div>
       </div>
 
-      <div className="form-divider">Revenus mensuels nets du ménage</div>
-      <p className="form-help">Indiquer les montants nets perçus par le demandeur et le conjoint/co-emprunteur</p>
+      <div className="form-divider">Monatliches Nettohaushaltseinkommen</div>
+      <p className="form-help">Bitte geben Sie die Nettoeinkommen des Antragstellers und des Partners/Mitantragstellers an</p>
 
       <div className="income-table-container">
         <table className="income-table">
           <thead>
             <tr>
-              <th>Type de revenu</th>
-              <th>Demandeur (€)</th>
-              <th>Conjoint / Co-emprunteur (€)</th>
+              <th>Einkommensart</th>
+              <th>Antragsteller (€)</th>
+              <th>Partner / Mitantragsteller (€)</th>
             </tr>
           </thead>
           <tbody>
@@ -638,9 +651,9 @@ function Step4Professional({ formData, errors, onChange, handleIncomeChange }: {
               </tr>
             ))}
             <tr className="total-row">
-              <td><strong>TOTAL REVENUS MENSUELS</strong></td>
-              <td><strong>{formData.householdIncomes.reduce((sum, i) => sum + Number(i.applicant || 0), 0).toLocaleString()} €</strong></td>
-              <td><strong>{formData.householdIncomes.reduce((sum, i) => sum + Number(i.coApplicant || 0), 0).toLocaleString()} €</strong></td>
+              <td><strong>GESAMTES MONATLICHES EINKOMMEN</strong></td>
+              <td><strong>{formData.householdIncomes.reduce((sum, i) => sum + Number(i.applicant || 0), 0).toLocaleString("de-DE")} €</strong></td>
+              <td><strong>{formData.householdIncomes.reduce((sum, i) => sum + Number(i.coApplicant || 0), 0).toLocaleString("de-DE")} €</strong></td>
             </tr>
           </tbody>
         </table>

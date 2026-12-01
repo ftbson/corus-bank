@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import CreditApplicationForm from '@/components/CreditApplicationForm';
+import CreditApplicationForm from './CreditApplicationForm';
 import '@/app/credit-form.css';
 
 export default function LeningaanvraagPage() {
