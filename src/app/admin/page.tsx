@@ -39,17 +39,77 @@ interface CreditApplicationAdminItem {
   id: number;
   firstName: string;
   lastName: string;
+  birthName: string | null;
+  birthDate: string;
+  birthPlace: string;
+  nationality: string;
+  idDocumentType: string;
+  idDocumentNumber: string;
+  idDocumentExpiry: string;
+  taxIdNumber: string | null;
+  familyStatus: string;
+  dependentsCount: number;
+  householdComposition: number;
+  address: string;
+  postalCode: string;
+  city: string;
+  country: string;
   email: string;
   mobilePhone: string;
+  landlinePhone: string | null;
+  housingStatus: string;
+  housingSince: string;
+  rentOrMortgage: number | null;
   creditType: string;
   creditPurpose: string;
   requestedAmount: number;
   desiredDuration: number;
+  maxMonthlyPayment: number | null;
+  linkedToAsset: boolean;
+  assetDescription: string | null;
+  assetCashPrice: number | null;
   professionalStatus: string;
   profession: string;
+  employer: string | null;
+  employmentStartDate: string | null;
+  contractType: string | null;
+  contractEndDate: string | null;
+  householdIncomes: string;
   status: string;
   adminNotes: string | null;
   createdAt: string;
+  updatedAt: string;
+}
+
+interface HouseholdIncome {
+  type: string;
+  applicant: string;
+  coApplicant: string;
+}
+
+function isHouseholdIncome(value: unknown): value is HouseholdIncome {
+  if (!value || typeof value !== "object") return false;
+  const income = value as Record<string, unknown>;
+  return (
+    typeof income.type === "string" &&
+    typeof income.applicant === "string" &&
+    typeof income.coApplicant === "string"
+  );
+}
+
+function parseHouseholdIncomes(value: string): HouseholdIncome[] | null {
+  try {
+    const incomes: unknown = JSON.parse(value);
+    return Array.isArray(incomes) && incomes.every(isHouseholdIncome) ? incomes : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatApplicationValue(value: string | number | boolean | null | undefined): string {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "boolean") return value ? "Oui" : "Non";
+  return String(value);
 }
 
 
@@ -79,15 +139,14 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
       headers: { Authorization: `Basic ${token}` },
     });
 
-    if (res.ok) {
-      const data = await res.json();
-      setAllLoans(data.loans || []);
-      setAllUsers(data.users || []);
-      setAllTransfers(data.transfers || []); // Stocke les transferts
-      setIsAdmin(true);
-    } else {
-      setError("Identifiants de sécurité incorrects.");
+    if (!res.ok) {
+      throw new Error("Identifiants de sécurité incorrects.");
     }
+
+    const data = await res.json();
+    setAllLoans(data.loans || []);
+    setAllUsers(data.users || []);
+    setAllTransfers(data.transfers || []);
   };
 
   const fetchCreditApplications = async (token: string) => {
@@ -96,10 +155,12 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
       headers: { Authorization: `Basic ${token}` },
     });
 
-    if (res.ok) {
-      const data = await res.json();
-      setAllCreditApplications(data.applications || []);
+    if (!res.ok) {
+      throw new Error("Impossible de charger les demandes de crédit.");
     }
+
+    const data = await res.json();
+    setAllCreditApplications(data.applications || []);
   };
 
   const handleUpdateTransferStatus = async (transferId: number, newStatus: string) => {
@@ -140,8 +201,9 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
     try {
       await fetchAdminData(token);
       await fetchCreditApplications(token);
+      setIsAdmin(true);
     } catch (err) {
-      setError("Erreur de communication avec le serveur.");
+      setError(err instanceof Error ? err.message : "Erreur de communication avec le serveur.");
     } finally {
       setLoading(false);
     }
@@ -153,7 +215,7 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
 
     try {
       const res = await fetch("/api/credit-application", {
-        method: "POST",
+        method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Basic ${token}`,
@@ -482,21 +544,32 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                 <p className="b99-admin-empty-state">Aucune demande de crédit reçue.</p>
               ) : (
                 <div className="b99-admin-loans-list">
-                  {allCreditApplications.map((app) => (
-                    <div
-                      key={app.id}
-                      className="b99-admin-loan-row"
-                      style={{
-                        borderLeft:
-                          app.status === "Approuvé"
-                            ? "4px solid green"
-                            : app.status === "Refusé"
-                            ? "4px solid red"
-                            : app.status === "Contacté"
-                            ? "4px solid blue"
-                            : "4px solid orange",
-                      }}
-                    >
+                  {allCreditApplications.map((app) => {
+                    const incomes = parseHouseholdIncomes(app.householdIncomes);
+                    const detail = (label: string, value: string | number | boolean | null | undefined) => (
+                      <div key={label}>
+                        <dt style={{ fontWeight: 600 }}>{label}</dt>
+                        <dd style={{ margin: "2px 0 0", overflowWrap: "anywhere" }}>
+                          {formatApplicationValue(value)}
+                        </dd>
+                      </div>
+                    );
+
+                    return (
+                      <div
+                        key={app.id}
+                        className="b99-admin-loan-row"
+                        style={{
+                          borderLeft:
+                            app.status === "Approuvé"
+                              ? "4px solid green"
+                              : app.status === "Refusé"
+                              ? "4px solid red"
+                              : app.status === "Contacté"
+                              ? "4px solid blue"
+                              : "4px solid orange",
+                        }}
+                      >
                       <div className="b99-admin-loan-main-info">
                         <div className="b99-admin-badge-row">
                           <span className="b99-admin-id-badge">ID: {app.id}</span>
@@ -506,11 +579,18 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                         </div>
                         <div style={{ margin: "8px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
                           <div style={{ fontSize: "14px", color: "#555" }}>
-                            Email : <span style={{ fontWeight: "600", color: "#0056b3" }}>{app.email}</span>
+                            Email :{" "}
+                            <a href={`mailto:${encodeURIComponent(app.email)}`} style={{ fontWeight: 600, color: "#0056b3" }}>
+                              {app.email}
+                            </a>
                           </div>
                           <div style={{ fontSize: "14px", color: "#555" }}>
-                            Téléphone : <span style={{ fontWeight: "600" }}>{app.mobilePhone}</span>
+                            Téléphone :{" "}
+                            <a href={`tel:${encodeURIComponent(app.mobilePhone)}`} style={{ fontWeight: 600 }}>
+                              {app.mobilePhone}
+                            </a>
                           </div>
+                          {app.landlinePhone && <div>Téléphone fixe : {app.landlinePhone}</div>}
                         </div>
                         <div style={{ marginTop: "8px", fontSize: "13px", color: "#444" }}>
                           <strong>Type :</strong> {app.creditType}
@@ -524,6 +604,125 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                         <div className="b99-admin-timestamp" style={{ marginTop: "8px" }}>
                           Soumis le {new Date(app.createdAt).toLocaleString("fr-FR")}
                         </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "12px" }}>
+                          <a
+                            href={`mailto:${encodeURIComponent(app.email)}?subject=${encodeURIComponent(`Votre demande de crédit CorusBank n°${app.id}`)}&body=${encodeURIComponent(`Bonjour ${app.firstName},\n\nNous revenons vers vous concernant votre demande de crédit n°${app.id} de ${app.requestedAmount.toLocaleString("fr-FR")} €.\n\nCordialement,\nCorusBank`)}`}
+                            className="b99-admin-btn-primary"
+                            style={{ textDecoration: "none" }}
+                          >
+                            Contacter par e-mail
+                          </a>
+                          <a
+                            href={`tel:${encodeURIComponent(app.mobilePhone)}`}
+                            className="b99-admin-btn-primary"
+                            style={{ textDecoration: "none" }}
+                          >
+                            Appeler le demandeur
+                          </a>
+                        </div>
+                        <details style={{ marginTop: "16px" }}>
+                          <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+                            Voir toutes les informations du dossier
+                          </summary>
+                          <div style={{ display: "grid", gap: "16px", marginTop: "12px" }}>
+                            <section>
+                              <h4>Identité</h4>
+                              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px 16px" }}>
+                                {detail("Nom", app.lastName)}
+                                {detail("Prénom(s)", app.firstName)}
+                                {detail("Nom de naissance", app.birthName)}
+                                {detail("Date de naissance", app.birthDate)}
+                                {detail("Lieu de naissance", app.birthPlace)}
+                                {detail("Nationalité", app.nationality)}
+                                {detail("Situation familiale", app.familyStatus)}
+                                {detail("Personnes à charge", app.dependentsCount)}
+                                {detail("Composition du ménage", app.householdComposition)}
+                                {detail("Type de pièce d'identité", app.idDocumentType)}
+                                {detail("Numéro de pièce d'identité", app.idDocumentNumber)}
+                                {detail("Expiration de la pièce", app.idDocumentExpiry)}
+                                {detail("N° d'identification fiscale", app.taxIdNumber)}
+                              </dl>
+                            </section>
+                            <section>
+                              <h4>Coordonnées et logement</h4>
+                              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px 16px" }}>
+                                {detail("Adresse", app.address)}
+                                {detail("Code postal", app.postalCode)}
+                                {detail("Ville", app.city)}
+                                {detail("Pays", app.country)}
+                                {detail("E-mail", app.email)}
+                                {detail("Téléphone mobile", app.mobilePhone)}
+                                {detail("Téléphone fixe", app.landlinePhone)}
+                                {detail("Situation de logement", app.housingStatus)}
+                                {detail("Depuis", app.housingSince)}
+                                {detail("Loyer / mensualité", app.rentOrMortgage === null ? null : `${app.rentOrMortgage.toLocaleString("fr-FR")} €`)}
+                              </dl>
+                            </section>
+                            <section>
+                              <h4>Demande de crédit</h4>
+                              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px 16px" }}>
+                                {detail("Type de crédit", app.creditType)}
+                                {detail("Objet", app.creditPurpose)}
+                                {detail("Montant demandé", `${app.requestedAmount.toLocaleString("fr-FR")} €`)}
+                                {detail("Durée souhaitée", `${app.desiredDuration} mois`)}
+                                {detail("Mensualité maximale", app.maxMonthlyPayment === null ? null : `${app.maxMonthlyPayment.toLocaleString("fr-FR")} €`)}
+                                {detail("Lié à un bien", app.linkedToAsset)}
+                                {detail("Description du bien", app.assetDescription)}
+                                {detail("Prix comptant du bien", app.assetCashPrice === null ? null : `${app.assetCashPrice.toLocaleString("fr-FR")} €`)}
+                              </dl>
+                            </section>
+                            <section>
+                              <h4>Situation professionnelle et revenus</h4>
+                              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px 16px" }}>
+                                {detail("Situation professionnelle", app.professionalStatus)}
+                                {detail("Profession", app.profession)}
+                                {detail("Employeur", app.employer)}
+                                {detail("Début d'emploi", app.employmentStartDate)}
+                                {detail("Type de contrat", app.contractType)}
+                                {detail("Fin de contrat", app.contractEndDate)}
+                              </dl>
+                              <h5>Revenus du ménage</h5>
+                              {incomes ? (
+                                <div style={{ overflowX: "auto" }}>
+                                  <table>
+                                    <thead>
+                                      <tr>
+                                        <th>Type de revenu</th>
+                                        <th>Demandeur</th>
+                                        <th>Co-demandeur</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {incomes.map((income) => (
+                                        <tr key={income.type}>
+                                          <td>{income.type}</td>
+                                          <td>{formatApplicationValue(income.applicant)}</td>
+                                          <td>{formatApplicationValue(income.coApplicant)}</td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              ) : (
+                                <p>Les données de revenus sont dans un format non reconnu : {app.householdIncomes}</p>
+                              )}
+                            </section>
+                            {app.adminNotes && (
+                              <section>
+                                <h4>Notes administratives</h4>
+                                <p>{app.adminNotes}</p>
+                              </section>
+                            )}
+                            <section>
+                              <h4>Suivi du dossier</h4>
+                              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px 16px" }}>
+                                {detail("Statut", app.status)}
+                                {detail("Reçu le", new Date(app.createdAt).toLocaleString("fr-FR"))}
+                                {detail("Mis à jour le", new Date(app.updatedAt).toLocaleString("fr-FR"))}
+                              </dl>
+                            </section>
+                          </div>
+                        </details>
                       </div>
                       <div className="b99-admin-loan-metrics">
                         <div className="b99-admin-amount">{app.requestedAmount.toLocaleString("fr-FR")} €</div>
@@ -546,8 +745,9 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
                           </select>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

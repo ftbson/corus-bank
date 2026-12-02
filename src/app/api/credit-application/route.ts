@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { creditApplications } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { normalizeCreditApplicationNumbers } from "./numeric-fields";
 
 // Fonction de validation de l'authentification Basic Admin
@@ -151,7 +151,7 @@ export async function GET(request: Request) {
     const applications = await db
       .select()
       .from(creditApplications)
-      .orderBy(creditApplications.createdAt)
+      .orderBy(desc(creditApplications.createdAt))
       .all();
 
     return NextResponse.json({ success: true, applications });
