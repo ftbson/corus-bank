@@ -142,9 +142,7 @@ export async function POST(request: Request) {
 // GET pour l'admin - récupérer toutes les demandes
 export async function GET(request: Request) {
   try {
-    // Vérification auth admin
-    const authHeader = request.headers.get("Authorization");
-    if (!authHeader || authHeader !== "Basic QDRtaW46QWRtaW4wMjA=") {
+    if (!validateAdminAuth(request)) {
       return NextResponse.json({ error: "Accès refusé" }, { status: 401 });
     }
 

@@ -155,11 +155,15 @@ const [updatingApplicationId, setUpdatingApplicationId] = useState<number | null
       headers: { Authorization: `Basic ${token}` },
     });
 
+    const data: {
+      applications?: CreditApplicationAdminItem[];
+      error?: string;
+    } = await res.json().catch(() => ({}));
+
     if (!res.ok) {
-      throw new Error("Impossible de charger les demandes de crédit.");
+      throw new Error(data.error || `Impossible de charger les demandes de crédit (HTTP ${res.status}).`);
     }
 
-    const data = await res.json();
     setAllCreditApplications(data.applications || []);
   };
 
